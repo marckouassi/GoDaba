@@ -9,7 +9,6 @@ function Navbar() {
                     
                 </nav>
         </div>
-            
     )
 }
 
