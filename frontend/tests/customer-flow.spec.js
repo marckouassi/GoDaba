@@ -17,11 +17,11 @@ test('un client peut ajouter un plat et modifier sa quantité dans le panier', a
 
   await expect(page.getByRole('heading', { name: /mon panier/i })).toBeVisible()
   await expect(page.getByText('Attiéké poisson braisé')).toBeVisible()
-  await expect(page.getByText('3 500 FCFA')).toBeVisible()
+  await expect(page.getByText('3 500 FCFA').first()).toBeVisible()
 
   await page.getByRole('button', { name: /ajouter une unité de attiéké poisson braisé/i }).click()
   await expect(page.getByText('2', { exact: true })).toBeVisible()
-  await expect(page.getByText('7 000 FCFA')).toBeVisible()
+  await expect(page.getByText('7 000 FCFA').first()).toBeVisible()
 })
 
 test('le parcours de commande en livraison se termine en simulation', async ({ page }) => {
