@@ -8,9 +8,9 @@ const categories = [
   { name: 'Cuisine ivoirienne', id: 'ivoirienne', image: 'https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=500&q=80' },
   { name: 'Fast-food', id: 'fast-food', image: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=500&q=80' },
   { name: 'Grillades', id: 'grillades', image: 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=500&q=80' },
-  { name: 'Pizzas', id: 'pizzas', image: 'https://images.unsplash.com/photo-157 pizza?auto=format&fit=crop&w=500&q=80' },
+  { name: 'Pizzas', id: 'pizzas', image: 'https://images.unsplash.com/photo-1571407970349-bc81e7e96d47?auto=format&fit=crop&w=500&q=80' },
   { name: 'Cuisine africaine', id: 'africaine', image: 'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=500&q=80' },
-  { name: 'Desserts', id: 'desserts', image: 'https://images.unsplash.com/photo-1551024506-0?auto=format&fit=crop&w=500&q=80' },
+  { name: 'Desserts', id: 'desserts', image: 'https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=500&q=80' },
 ]
 
 const examples = [
