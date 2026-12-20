@@ -20,7 +20,7 @@ test('un client peut ajouter un plat et modifier sa quantité dans le panier', a
   await expect(page.getByText('3 500 FCFA').first()).toBeVisible()
 
   await page.getByRole('button', { name: /ajouter une unité de attiéké poisson braisé/i }).click()
-  await expect(page.getByText('2', { exact: true })).toBeVisible()
+  await expect(page.getByRole('region', { name: 'Articles du panier' }).getByText('2', { exact: true })).toBeVisible()
   await expect(page.getByText('7 000 FCFA').first()).toBeVisible()
 })
 
