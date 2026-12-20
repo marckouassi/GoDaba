@@ -17,7 +17,7 @@ export default function CheckoutPage() {
   }
 
   if (!items.length) {
-    return <main className="checkout-page"><EmptyState title="Votre panier est vide" description="Ajoutez des plats avant de préparer votre commande." action={<Button as={Link} to="/restaurants">Découvrir les restaurants</Button>} /></main>
+    return <div className="checkout-page"><EmptyState title="Votre panier est vide" description="Ajoutez des plats avant de préparer votre commande." action={<Button as={Link} to="/restaurants">Découvrir les restaurants</Button>} /></main>
   }
 
   return (
