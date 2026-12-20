@@ -5,15 +5,18 @@ import { CategoryCard, RestaurantCard } from '../components/cards'
 import heroImage from '../assets/hero.png'
 
 const categories = [
-  { name: 'Cuisine ivoirienne', id: 'ivoirienne' }, { name: 'Fast-food', id: 'fast-food' },
-  { name: 'Grillades', id: 'grillades' }, { name: 'Pizzas', id: 'pizzas' },
-  { name: 'Cuisine africaine', id: 'africaine' }, { name: 'Desserts', id: 'desserts' },
+  { name: 'Cuisine ivoirienne', id: 'ivoirienne', image: 'https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=500&q=80' },
+  { name: 'Fast-food', id: 'fast-food', image: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=500&q=80' },
+  { name: 'Grillades', id: 'grillades', image: 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=500&q=80' },
+  { name: 'Pizzas', id: 'pizzas', image: 'https://images.unsplash.com/photo-157 pizza?auto=format&fit=crop&w=500&q=80' },
+  { name: 'Cuisine africaine', id: 'africaine', image: 'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=500&q=80' },
+  { name: 'Desserts', id: 'desserts', image: 'https://images.unsplash.com/photo-1551024506-0?auto=format&fit=crop&w=500&q=80' },
 ]
 
 const examples = [
-  { name: 'Exemple de restaurant', cuisine: 'Cuisine ivoirienne · Démonstration', image: heroImage, rating: '—', address: 'Fiche illustrative, sans partenaire réel' },
-  { name: 'Exemple de restaurant', cuisine: 'Grillades · Démonstration', image: heroImage, rating: '—', address: 'Fiche illustrative, sans partenaire réel' },
-  { name: 'Exemple de restaurant', cuisine: 'Cuisine africaine · Démonstration', image: heroImage, rating: '—', address: 'Fiche illustrative, sans partenaire réel' },
+  { name: 'Le Comptoir — Démo', cuisine: 'Cuisine ivoirienne', image: 'https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=900&q=85', address: 'Fiche illustrative, sans partenaire réel' },
+  { name: 'La Braise — Démo', cuisine: 'Grillades & spécialités', image: 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=900&q=85', address: 'Fiche illustrative, sans partenaire réel' },
+  { name: 'Bella Tavola — Démo', cuisine: 'Pizzas & cuisine italienne', image: 'https://images.unsplash.com/photo-1571407970349-bc81e7e96d47?auto=format&fit=crop&w=900&q=85', address: 'Fiche illustrative, sans partenaire réel' },
 ]
 
 function SearchRestaurants() {
@@ -47,13 +50,13 @@ function HomePage() {
 
     <section className="home-section categories-section" id="categories" aria-labelledby="categories-title">
       <SectionTitle eyebrow="À VOTRE GOÛT" title="Qu’est-ce qui vous ferait plaisir ?" description="Parcourez les saveurs et trouvez l’inspiration." />
-      <div className="category-grid">{categories.map(category => <CategoryCard key={category.name} name={category.name} image={heroImage} href={`/restaurants?categorie=${category.id}`} />)}</div>
+      <div className="category-grid">{categories.map(category => <CategoryCard key={category.name} name={category.name} image={category.image} href={`/restaurants?categorie=${category.id}`} />)}</div>
     </section>
 
     <section className="home-section restaurants-section" id="restaurants" aria-labelledby="restaurants-title">
       <div className="section-heading-row"><SectionTitle eyebrow="À DÉCOUVRIR" title="Une table à votre image" description="Quelques exemples pour illustrer les fiches restaurants à venir."/><Link className="text-link" to="/restaurants">Explorer l’annuaire <span aria-hidden="true">→</span></Link></div>
       <p className="demo-note"><span aria-hidden="true">ⓘ</span> Cartes de démonstration — aucun restaurant partenaire réel n’est présenté.</p>
-      <div className="restaurant-grid">{examples.map((restaurant, index) => <RestaurantCard key={index} {...restaurant} />)}</div>
+      <div className="restaurant-grid">{examples.map(restaurant => <RestaurantCard key={restaurant.name} {...restaurant} demo />)}</div>
     </section>
 
     <section className="steps-section" id="comment-ca-marche" aria-labelledby="steps-title">
