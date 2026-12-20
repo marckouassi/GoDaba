@@ -1,0 +1,1005 @@
+# GO-RESTO
+## DOCUMENT COMPLET DES FONCTIONNALITÉS ET SPÉCIFICATIONS DU PROJET
+
+**Concept :** Marketplace de découverte et de commande de restaurants associée à un logiciel SaaS de gestion des établissements.
+
+**Zone de lancement envisagée :** Abidjan, Côte d'Ivoire, avec une ambition d'expansion nationale et internationale.
+
+**Date :** Décembre 2026.
+
+---
+
+# 1. PRÉSENTATION GÉNÉRALE
+
+GO-RESTO est un écosystème numérique qui a pour objectif de réunir les restaurants, les consommateurs et les livreurs sur une seule plateforme.
+
+GO-RESTO ne sera pas uniquement un logiciel de gestion pour les restaurateurs. Ce sera également une marketplace permettant aux consommateurs de découvrir des restaurants, consulter leurs menus, commander des repas, se faire livrer et partager leurs expériences.
+
+La plateforme sera organisée autour de quatre espaces principaux :
+
+1. GO-RESTO CLIENT : espace destiné aux consommateurs.
+2. GO-RESTO BUSINESS : espace destiné aux restaurateurs.
+3. GO-RESTO LIVRAISON : espace destiné aux livreurs.
+4. GO-RESTO ADMIN : espace réservé à l'administration de la plateforme.
+
+# 2. GO-RESTO CLIENT — ESPACE CONSOMMATEURS
+
+Cet espace permettra aux utilisateurs de rechercher des restaurants, consulter leurs informations, passer des commandes et suivre leurs expériences.
+
+## 2.1. Accueil et découverte
+
+- Page d'accueil moderne et intuitive.
+- Présentation des restaurants disponibles sur la plateforme.
+- Mise en avant des restaurants partenaires.
+- Section des restaurants populaires.
+- Section des nouveaux restaurants.
+- Section des restaurants proches de l'utilisateur.
+- Présentation des promotions et offres spéciales.
+- Présentation des restaurants les mieux notés.
+- Suggestions de restaurants selon les préférences du client.
+- Accès rapide à la recherche et aux catégories.
+
+## 2.2. Annuaire des restaurants
+
+GO-RESTO disposera d'un annuaire ouvert permettant de référencer des restaurants, même lorsqu'ils ne sont pas encore partenaires.
+
+Deux catégories seront distinguées :
+
+**A. Restaurants référencés non-partenaires**
+
+- Présentation publique du restaurant.
+- Nom et logo.
+- Adresse et localisation GPS.
+- Numéro de téléphone.
+- Horaires d'ouverture.
+- Photos disponibles.
+- Description et type de cuisine.
+- Menu public et tarifs lorsqu'ils sont disponibles et vérifiés.
+- Possibilité de contacter le restaurant.
+- Possibilité de consulter l'itinéraire.
+- Aucun accès aux commandes via GO-RESTO.
+
+**B. Restaurants partenaires**
+
+- Toutes les fonctionnalités des restaurants référencés.
+- Accès à GO-RESTO BUSINESS.
+- Gestion autonome de la fiche.
+- Gestion des menus et des prix.
+- Réception des commandes.
+- Gestion des tables et des QR codes.
+- Gestion de la cuisine et de la caisse.
+- Gestion des livraisons.
+- Consultation des statistiques.
+
+Les restaurants partenaires bénéficieront d'une visibilité renforcée dans les résultats de recherche et les espaces de mise en avant.
+
+## 2.3. Recherche et filtres
+
+Le client pourra rechercher un restaurant selon :
+
+- Le nom de l'établissement.
+- La ville ou la commune.
+- Le quartier.
+- La proximité géographique.
+- Le type de cuisine.
+- Le budget.
+- La note moyenne.
+- Les restaurants actuellement ouverts.
+- Les restaurants proposant la livraison.
+- Les restaurants proposant le retrait.
+- Les restaurants proposant la consommation sur place.
+- Les promotions disponibles.
+
+## 2.4. Géolocalisation et itinéraires
+
+- Détection de la position du client avec son autorisation.
+- Affichage des restaurants sur une carte interactive.
+- Calcul de la distance entre le client et un restaurant.
+- Affichage de l'adresse et de la position GPS.
+- Possibilité d'ouvrir un itinéraire dans une application de navigation.
+- Possibilité de redirection vers un service de mobilité comme Yango, sous réserve de compatibilité et d'intégration autorisée.
+- Affichage des restaurants situés à proximité.
+
+## 2.5. Fiche détaillée d'un restaurant
+
+Chaque restaurant disposera d'une fiche contenant :
+
+- Nom de l'établissement.
+- Logo.
+- Photos de l'établissement.
+- Présentation et description.
+- Adresse complète.
+- Localisation GPS.
+- Numéro de téléphone.
+- Horaires d'ouverture.
+- Jours de fermeture.
+- Statut ouvert ou fermé.
+- Type de cuisine.
+- Menu et catégories.
+- Plats et boissons.
+- Prix des produits.
+- Disponibilité des produits.
+- Note moyenne.
+- Nombre d'avis.
+- Commentaires des clients.
+- Statut partenaire ou non-partenaire.
+- Bouton pour contacter le restaurant.
+- Bouton pour obtenir un itinéraire.
+- Bouton pour commander lorsque les commandes sont activées.
+
+## 2.6. Compte client
+
+La création d'un compte sera obligatoire pour passer une commande.
+
+Fonctionnalités :
+
+- Inscription.
+- Connexion.
+- Déconnexion.
+- Gestion du profil.
+- Modification des informations personnelles.
+- Gestion du numéro de téléphone.
+- Gestion des adresses.
+- Gestion des préférences.
+- Modification du mot de passe.
+- Réinitialisation du mot de passe.
+- Historique des commandes.
+- Historique des paiements.
+- Consultation des reçus.
+- Gestion des restaurants favoris.
+- Gestion des notifications.
+- Gestion des paramètres du compte.
+
+La consultation publique des restaurants et des menus pourra rester accessible sans compte.
+
+# 3. SYSTÈME DE COMMANDE
+
+GO-RESTO proposera trois modes de commande.
+
+## 3.1. Commande sur place par QR code
+
+Chaque table d'un restaurant partenaire disposera d'un QR code individuel.
+
+Fonctionnement :
+
+1. Le client arrive au restaurant.
+2. Il s'installe à une table.
+3. Il scanne le QR code.
+4. Une page web mobile s'ouvre.
+5. Le menu du restaurant apparaît.
+6. Le client sélectionne les plats.
+7. Il choisit les quantités et les suppléments.
+8. Il ajoute éventuellement des instructions particulières.
+9. Il valide sa commande.
+10. La commande est transmise au restaurant.
+11. La cuisine reçoit la commande.
+12. Le client peut suivre sa préparation.
+13. Le repas est servi.
+14. Le client règle son addition selon les moyens proposés.
+
+Fonctionnalités complémentaires :
+
+- QR code unique par table.
+- Identification automatique du restaurant.
+- Identification automatique de la table.
+- Gestion des salles et terrasses.
+- Ajout de plusieurs plats.
+- Ajout de suppléments.
+- Instructions spéciales : sans piment, peu salé, etc.
+- Suivi de la commande.
+- Demande d'addition.
+- Possibilité de commander à nouveau.
+
+Les QR codes devront être sécurisés et révocables.
+
+## 3.2. Commande à distance avec retrait
+
+Le client pourra commander avant d'arriver au restaurant.
+
+Fonctionnalités :
+
+- Sélection du restaurant.
+- Consultation du menu.
+- Ajout des produits au panier.
+- Modification des quantités.
+- Ajout d'instructions.
+- Choix du retrait.
+- Choix d'un créneau lorsque disponible.
+- Validation de la commande.
+- Paiement en ligne ou au retrait selon les options disponibles.
+- Notification lorsque la commande est prête.
+- Confirmation de récupération.
+
+## 3.3. Commande à distance avec livraison
+
+Le client pourra commander un repas et se faire livrer à son domicile, au bureau ou à une autre adresse.
+
+Fonctionnalités :
+
+- Choix du restaurant.
+- Consultation des produits.
+- Ajout au panier.
+- Gestion des quantités et options.
+- Saisie ou sélection d'une adresse.
+- Géolocalisation de l'adresse.
+- Instructions de livraison.
+- Calcul des frais de livraison.
+- Affichage du montant total.
+- Estimation du délai.
+- Validation de la commande.
+- Paiement en ligne ou à la livraison selon les options disponibles.
+- Affectation d'un livreur.
+- Suivi de la livraison.
+- Notifications.
+- Confirmation de réception.
+
+# 4. PANIER ET GESTION DES COMMANDES CLIENTS
+
+- Ajout de produits au panier.
+- Suppression de produits.
+- Modification des quantités.
+- Gestion des suppléments.
+- Gestion des variantes.
+- Instructions particulières.
+- Calcul automatique du sous-total.
+- Calcul des frais de livraison.
+- Affichage des frais de service éventuels.
+- Calcul du montant total.
+- Application de codes promotionnels.
+- Confirmation avant validation.
+- Consultation du détail de la commande.
+- Annulation selon les conditions applicables.
+- Suivi de l'état de la commande.
+- Historique des commandes.
+- Téléchargement ou consultation des reçus.
+
+# 5. SUIVI DES COMMANDES
+
+Les clients pourront consulter les différentes étapes de leur commande.
+
+Statuts principaux :
+
+- Commande envoyée.
+- Paiement en attente.
+- Paiement confirmé.
+- Commande acceptée.
+- Commande refusée.
+- Commande en préparation.
+- Commande prête.
+- Commande remise au client.
+- Commande terminée.
+- Commande annulée.
+
+Pour les commandes en livraison, des statuts complémentaires seront disponibles :
+
+- Recherche d'un livreur.
+- Livreur affecté.
+- Commande récupérée.
+- Livreur en route.
+- Commande livrée.
+- Livraison échouée.
+
+# 6. SYSTÈME DE NOTATION ET D'AVIS CLIENTS
+
+Cette fonctionnalité est essentielle pour la réputation des restaurants et la confiance des consommateurs.
+
+Après avoir terminé son repas, le client pourra noter le restaurant et partager son expérience.
+
+## 6.1. Notation
+
+- Note de 1 à 5 étoiles.
+- Affichage de la note moyenne.
+- Nombre total d'avis.
+- Historique des notes.
+- Possibilité de consulter les restaurants les mieux notés.
+
+## 6.2. Commentaires
+
+Le client pourra :
+
+- Écrire un commentaire.
+- Décrire son expérience.
+- Donner son appréciation sur la qualité des repas.
+- Évaluer l'accueil et le service.
+- Évaluer le rapport qualité-prix.
+- Ajouter des photos de son repas.
+- Modifier ou supprimer son avis selon les règles de la plateforme.
+
+## 6.3. Avis vérifiés
+
+- Invitation à laisser un avis après une commande terminée.
+- Vérification du lien entre le client et la commande.
+- Une commande ne pourra donner lieu qu'à un avis principal.
+- Identification des expériences vérifiées.
+- Possibilité de prévoir ultérieurement une vérification des visites sans commande GO-RESTO.
+
+## 6.4. Gestion des avis par les restaurants
+
+- Consultation des avis.
+- Consultation de la note moyenne.
+- Réponse publique aux commentaires.
+- Signalement des avis abusifs.
+- Suivi de la réputation de l'établissement.
+
+## 6.5. Modération par GO-RESTO
+
+- Signalement des commentaires.
+- Modération des insultes.
+- Modération des contenus inappropriés.
+- Détection des avis frauduleux.
+- Gestion des faux avis.
+- Possibilité de masquer ou supprimer un avis après examen.
+
+# 7. GO-RESTO BUSINESS — ESPACE RESTAURATEURS
+
+GO-RESTO BUSINESS sera l'espace professionnel réservé aux restaurants partenaires.
+
+## 7.1. Inscription professionnelle
+
+- Création d'un compte professionnel.
+- Enregistrement du restaurant.
+- Renseignement des informations de l'établissement.
+- Ajout du logo.
+- Ajout des photos.
+- Saisie de l'adresse.
+- Enregistrement des coordonnées GPS.
+- Ajout des coordonnées téléphoniques.
+- Définition des horaires.
+- Soumission des informations pour vérification.
+- Activation du partenariat selon les conditions de GO-RESTO.
+
+## 7.2. Gestion de la fiche restaurant
+
+- Modification du nom.
+- Modification de la description.
+- Modification des coordonnées.
+- Modification de l'adresse.
+- Modification des horaires.
+- Gestion des jours exceptionnels.
+- Gestion du statut ouvert ou fermé.
+- Ajout et suppression de photos.
+- Gestion des informations publiques.
+- Activation ou désactivation de la livraison.
+- Activation ou désactivation du retrait.
+
+## 7.3. Gestion des menus
+
+- Création des catégories.
+- Modification des catégories.
+- Suppression ou archivage.
+- Ajout des plats.
+- Ajout des boissons.
+- Ajout des desserts.
+- Ajout des photos des produits.
+- Description des produits.
+- Définition des prix.
+- Gestion des suppléments.
+- Gestion des tailles et variantes.
+- Gestion des disponibilités.
+- Gestion des ruptures.
+- Activation et désactivation d'un produit.
+- Mise à jour des prix en temps réel.
+
+## 7.4. Gestion des tables
+
+- Création des salles.
+- Création des terrasses.
+- Ajout des tables.
+- Numérotation des tables.
+- Modification des tables.
+- Suppression ou désactivation.
+- Gestion de l'occupation.
+- Gestion des réservations si cette fonctionnalité est activée ultérieurement.
+- Association des QR codes aux tables.
+
+## 7.5. Gestion des QR codes
+
+- Génération automatique des QR codes.
+- QR code unique par table.
+- Téléchargement des QR codes.
+- Impression des QR codes.
+- Révocation d'un QR code.
+- Régénération d'un QR code.
+- Gestion des associations entre QR codes et tables.
+
+## 7.6. Gestion des commandes
+
+- Réception des nouvelles commandes.
+- Affichage du détail des commandes.
+- Identification du client.
+- Identification du mode de commande.
+- Identification de la table pour les commandes sur place.
+- Consultation des produits commandés.
+- Consultation des instructions.
+- Acceptation des commandes.
+- Refus des commandes avec motif.
+- Modification des statuts autorisés.
+- Gestion des priorités.
+- Gestion des annulations.
+- Historique des commandes.
+- Consultation des commandes terminées.
+
+## 7.7. Gestion de la cuisine — KDS
+
+KDS signifie Kitchen Display System, c'est-à-dire un écran numérique de gestion de la cuisine.
+
+Fonctionnalités :
+
+- Affichage des nouvelles commandes.
+- Transmission aux différents postes de préparation.
+- Gestion du poste cuisine.
+- Gestion du poste grillades.
+- Gestion du bar.
+- Gestion des autres postes personnalisés.
+- Affichage des produits à préparer.
+- Affichage des quantités.
+- Affichage des instructions.
+- Gestion des temps de préparation.
+- Marquage des produits en préparation.
+- Marquage des produits prêts.
+- Signalement des retards.
+- Notification du serveur lorsque la commande est prête.
+
+## 7.8. Gestion de la caisse
+
+- Enregistrement des ventes.
+- Consultation des commandes à payer.
+- Encaissement.
+- Gestion des paiements en espèces.
+- Gestion des paiements électroniques.
+- Paiement partiel.
+- Partage de l'addition.
+- Gestion des remises autorisées.
+- Gestion des annulations.
+- Gestion des remboursements.
+- Clôture de caisse.
+- Historique des transactions.
+- Rapports journaliers.
+- Reçus de paiement.
+
+## 7.9. Gestion des employés
+
+- Création des comptes employés.
+- Modification des profils.
+- Activation et désactivation.
+- Gestion des rôles.
+- Attribution des permissions.
+- Suivi des actions.
+
+Rôles prévus :
+
+- Propriétaire.
+- Gérant.
+- Caissier.
+- Serveur.
+- Cuisinier.
+- Responsable de cuisine.
+
+## 7.10. Gestion des stocks
+
+- Création des ingrédients.
+- Gestion des unités de mesure.
+- Gestion des quantités.
+- Entrées de stock.
+- Sorties de stock.
+- Ajustements.
+- Gestion des pertes.
+- Alertes de stock bas.
+- Gestion des fournisseurs.
+- Historique des mouvements.
+- Gestion des recettes et compositions.
+- Estimation de la consommation d'ingrédients.
+- Détection des ruptures.
+
+## 7.11. Rapports et statistiques
+
+- Chiffre d'affaires journalier.
+- Chiffre d'affaires hebdomadaire.
+- Chiffre d'affaires mensuel.
+- Nombre de commandes.
+- Panier moyen.
+- Plats les plus vendus.
+- Plats les moins vendus.
+- Produits les plus rentables si les coûts sont renseignés.
+- Répartition des ventes par mode de commande.
+- Suivi des paiements.
+- Suivi des stocks.
+- Performance des employés.
+- Temps moyen de préparation.
+- Évolution des notes.
+- Évolution des avis clients.
+- Graphiques et tableaux statistiques.
+- Export des rapports.
+
+# 8. GO-RESTO LIVRAISON — ESPACE LIVREURS
+
+Cet espace sera destiné aux personnes qui effectuent les livraisons.
+
+## 8.1. Inscription des livreurs
+
+- Création d'un compte livreur.
+- Informations personnelles.
+- Numéro de téléphone.
+- Adresse.
+- Moyen de transport.
+- Documents de vérification selon les exigences applicables.
+- Validation par l'administration.
+- Activation du compte.
+
+## 8.2. Tableau de bord livreur
+
+- Statut disponible ou indisponible.
+- Liste des missions.
+- Nouvelles propositions de livraison.
+- Historique des livraisons.
+- Nombre de courses effectuées.
+- Revenus estimés.
+- Notifications.
+
+## 8.3. Gestion des livraisons
+
+- Réception des propositions.
+- Acceptation ou refus.
+- Affichage du restaurant.
+- Affichage de l'adresse du client.
+- Affichage des instructions.
+- Navigation GPS.
+- Confirmation de récupération du repas.
+- Mise à jour du statut.
+- Confirmation de livraison.
+- Gestion des incidents.
+- Historique des missions.
+
+## 8.4. Suivi GPS
+
+- Localisation du livreur pendant une mission active.
+- Affichage de sa position sur une carte.
+- Suivi de la progression.
+- Affichage au client des informations utiles.
+- Notifications en cas de changement de statut.
+
+## 8.5. Gestion des revenus
+
+- Historique des courses.
+- Calcul des rémunérations.
+- Suivi des commissions éventuelles.
+- Gestion des sommes encaissées en espèces.
+- Suivi des reversements.
+- Tableau de bord des performances.
+
+Le modèle de livraison pourra combiner des livreurs indépendants partenaires, des livreurs gérés par GO-RESTO et des restaurants qui assurent leurs propres livraisons, selon les règles opérationnelles retenues.
+
+# 9. GO-RESTO ADMIN — ESPACE ADMINISTRATION
+
+Cet espace permettra à l'équipe GO-RESTO de contrôler et superviser la plateforme.
+
+## 9.1. Tableau de bord général
+
+- Nombre total de restaurants référencés.
+- Nombre de restaurants partenaires.
+- Nombre de restaurants non-partenaires.
+- Nombre de clients inscrits.
+- Nombre de livreurs actifs.
+- Nombre de commandes.
+- Chiffre d'affaires traité via la plateforme.
+- Revenus de GO-RESTO.
+- Commissions.
+- Abonnements actifs.
+- Statistiques générales.
+
+## 9.2. Gestion des restaurants
+
+- Ajouter un restaurant à l'annuaire.
+- Modifier une fiche.
+- Vérifier les informations.
+- Publier une fiche.
+- Suspendre une fiche.
+- Retirer une fiche selon les règles applicables.
+- Consulter les demandes de revendication.
+- Valider les demandes.
+- Refuser les demandes.
+- Demander des informations supplémentaires.
+- Gérer les partenariats.
+- Activer ou suspendre les fonctionnalités de commande.
+
+## 9.3. Gestion des clients
+
+- Consulter les comptes clients.
+- Gérer les signalements.
+- Suspendre un compte en cas de violation des règles.
+- Traiter les réclamations.
+- Gérer les demandes d'assistance.
+
+## 9.4. Gestion des livreurs
+
+- Consulter les profils.
+- Vérifier les informations.
+- Valider les inscriptions.
+- Activer ou suspendre les comptes.
+- Consulter les livraisons.
+- Gérer les incidents.
+- Suivre les performances.
+
+## 9.5. Gestion des commandes
+
+- Consulter les commandes.
+- Suivre les commandes en cours.
+- Consulter les commandes terminées.
+- Consulter les commandes annulées.
+- Gérer les litiges.
+- Suivre les remboursements.
+- Consulter les historiques.
+
+## 9.6. Gestion des avis
+
+- Consulter les avis.
+- Examiner les signalements.
+- Modérer les contenus.
+- Traiter les avis frauduleux.
+- Gérer les réclamations liées aux avis.
+
+## 9.7. Gestion financière
+
+- Gestion des abonnements.
+- Gestion des commissions.
+- Suivi des paiements.
+- Suivi des remboursements.
+- Suivi des reversements aux restaurants.
+- Suivi des rémunérations des livreurs.
+- Gestion des factures.
+- Rapports financiers.
+
+## 9.8. Gestion commerciale
+
+- Création des offres.
+- Gestion des abonnements professionnels.
+- Gestion des promotions.
+- Mise en avant des restaurants.
+- Gestion des campagnes publicitaires.
+- Gestion des services premium.
+
+## 9.9. Assistance et support
+
+- Gestion des demandes d'assistance.
+- Gestion des réclamations.
+- Suivi des litiges.
+- Réponses aux utilisateurs.
+- Historique des échanges.
+- Gestion des incidents techniques.
+
+# 10. PAIEMENTS ET MOYENS DE PAIEMENT
+
+GO-RESTO devra prévoir plusieurs moyens de paiement selon les intégrations disponibles.
+
+- Orange Money.
+- MTN Mobile Money.
+- Wave.
+- Carte bancaire si disponible.
+- Espèces au restaurant.
+- Espèces à la livraison lorsque cette option est autorisée.
+
+Fonctionnalités :
+
+- Paiement en ligne.
+- Paiement à la livraison.
+- Paiement au restaurant.
+- Confirmation des transactions.
+- Historique des paiements.
+- Gestion des transactions échouées.
+- Gestion des remboursements.
+- Gestion des paiements partiels si applicable.
+- Gestion des commissions.
+- Gestion des reversements.
+
+Les paiements électroniques devront être vérifiés côté serveur auprès des prestataires. Leur intégration dépendra des API, contrats et conditions commerciales disponibles.
+
+# 11. NOTIFICATIONS ET COMMUNICATION
+
+Notifications destinées aux clients :
+
+- Confirmation de commande.
+- Commande acceptée.
+- Commande en préparation.
+- Commande prête.
+- Livreur affecté.
+- Livreur en route.
+- Commande livrée.
+- Confirmation de paiement.
+- Invitation à noter le restaurant.
+- Promotions et offres, avec gestion des préférences.
+
+Notifications destinées aux restaurants :
+
+- Nouvelle commande.
+- Nouvelle demande.
+- Paiement confirmé.
+- Commande annulée.
+- Nouvelle réservation si le module est ajouté.
+- Nouvel avis client.
+- Signalement ou réclamation.
+
+Notifications destinées aux livreurs :
+
+- Nouvelle mission.
+- Mission acceptée.
+- Changement de mission.
+- Nouvelle instruction.
+- Incident de livraison.
+
+Canaux possibles :
+
+- Notifications web et PWA.
+- E-mail.
+- SMS.
+- WhatsApp via une intégration autorisée.
+
+# 12. FAVORIS ET FIDÉLISATION
+
+- Ajouter un restaurant aux favoris.
+- Retirer un restaurant des favoris.
+- Consulter la liste des restaurants favoris.
+- Recevoir des informations sur les promotions des restaurants suivis, selon les préférences.
+- Historique des commandes.
+- Possibilité de recommander un ancien panier.
+- Programme de fidélité à prévoir.
+- Points ou récompenses selon les achats, si le programme est activé.
+- Codes promotionnels.
+- Réductions et offres spéciales.
+
+# 13. FONCTIONNALITÉS COMPLÉMENTAIRES À ENVISAGER
+
+Ces fonctionnalités pourront enrichir GO-RESTO au fur et à mesure de son évolution.
+
+- Réservation de tables.
+- Gestion des événements spéciaux.
+- Commandes groupées.
+- Partage d'addition.
+- Cartes de fidélité numériques.
+- Abonnements clients.
+- Suggestions personnalisées.
+- Recommandations selon les préférences.
+- Promotions géolocalisées.
+- Menus multilingues.
+- Gestion de plusieurs établissements par un même propriétaire.
+- Gestion de franchises.
+- Programme de parrainage.
+- Intégration avec des services de mobilité.
+- Analyse avancée des performances commerciales.
+
+# 14. ARCHITECTURE TECHNIQUE ENVISAGÉE
+
+GO-RESTO sera construit avec une architecture centralisée et modulaire.
+
+Technologies proposées :
+
+**Frontend :**
+- HTML5.
+- CSS3.
+- Bootstrap 5.
+- JavaScript.
+- PWA pour une expérience mobile installable.
+
+**Backend :**
+- PHP 8+.
+- API REST.
+- Architecture modulaire.
+- Gestion des rôles et permissions.
+
+**Base de données :**
+- MySQL.
+- Relations entre les tables.
+- Clés primaires et étrangères.
+- Index.
+- Transactions SQL.
+- Isolation logique des données par restaurant.
+
+**Services complémentaires :**
+- Cartographie et géolocalisation.
+- Notifications.
+- QR codes.
+- Services de paiement.
+- Stockage des photos et documents.
+- Communication en temps réel pour les commandes et la cuisine.
+
+L'approche recommandée est un monolithe modulaire au départ, afin de maîtriser la complexité du développement.
+
+# 15. SÉCURITÉ ET PROTECTION DES DONNÉES
+
+La plateforme devra intégrer :
+
+- Authentification sécurisée.
+- Mots de passe hachés.
+- Gestion des sessions.
+- Contrôle des permissions côté serveur.
+- Protection contre les injections SQL.
+- Protection CSRF.
+- Validation des données.
+- Séparation des données des restaurants.
+- Journalisation des opérations sensibles.
+- Sauvegardes régulières.
+- HTTPS.
+- Gestion sécurisée des paiements.
+- Protection des QR codes.
+- Gestion des accès aux informations personnelles.
+- Contrôle de la géolocalisation.
+- Gestion des demandes de suppression des comptes.
+- Politique de confidentialité.
+
+Les obligations ivoiriennes relatives aux données personnelles, à la facturation, aux paiements et à la livraison devront être étudiées avant le lancement.
+
+# 16. STRUCTURE INDICATIVE DE LA BASE DE DONNÉES
+
+Principales tables envisagées :
+
+**Utilisateurs :**
+- users
+- roles
+- permissions
+- user_roles
+
+**Clients :**
+- customer_profiles
+- customer_addresses
+- favorites
+
+**Restaurants :**
+- restaurants
+- restaurant_users
+- restaurant_hours
+- restaurant_photos
+- restaurant_claims
+- restaurant_verifications
+- restaurant_partnerships
+
+**Menus :**
+- categories
+- products
+- product_options
+- product_images
+
+**Tables et QR codes :**
+- dining_areas
+- restaurant_tables
+- table_qr_codes
+
+**Commandes :**
+- orders
+- order_items
+- order_status_history
+
+**Paiements :**
+- payments
+- payment_methods
+- transactions
+- refunds
+
+**Livraisons :**
+- couriers
+- deliveries
+- courier_locations
+- delivery_status_history
+
+**Cuisine :**
+- kitchen_stations
+- kitchen_tickets
+
+**Stocks :**
+- ingredients
+- recipes
+- stock_movements
+- suppliers
+
+**Avis :**
+- reviews
+- review_photos
+- review_responses
+- review_reports
+- review_moderation
+
+**Abonnements :**
+- plans
+- subscriptions
+- invoices
+
+**Administration :**
+- notifications
+- promotions
+- support_tickets
+- audit_logs
+
+Chaque donnée opérationnelle appartenant à un restaurant devra être correctement associée à son restaurant_id afin d'empêcher l'accès aux informations d'un autre établissement.
+
+# 17. MODÈLE ÉCONOMIQUE DE GO-RESTO
+
+Les revenus pourront provenir de plusieurs sources :
+
+1. Abonnements mensuels ou annuels des restaurants partenaires.
+2. Commissions sur les commandes réalisées via la plateforme.
+3. Frais de service éventuels.
+4. Frais de livraison selon le modèle opérationnel.
+5. Mise en avant sponsorisée des restaurants.
+6. Publicité.
+7. Services professionnels premium.
+8. Outils statistiques avancés.
+
+Les tarifs, commissions et conditions de reversement devront être définis après validation commerciale auprès des restaurateurs.
+
+# 18. DÉPLOIEMENT PROGRESSIF
+
+Le développement pourra être organisé en plusieurs étapes.
+
+**Étape 1 : Fondations**
+- Base de données.
+- Comptes et authentification.
+- Rôles et permissions.
+- Sécurité.
+- Annuaire des restaurants.
+- Revendication et vérification des fiches.
+
+**Étape 2 : GO-RESTO BUSINESS**
+- Gestion des restaurants.
+- Menus.
+- Tables.
+- QR codes.
+- Commandes.
+- Cuisine.
+- Caisse.
+- Employés.
+
+**Étape 3 : GO-RESTO CLIENT**
+- Recherche.
+- Carte.
+- Fiches restaurants.
+- Comptes clients.
+- Favoris.
+- Panier.
+- Commandes sur place.
+- Commandes à distance.
+- Avis et notation.
+
+**Étape 4 : GO-RESTO LIVRAISON**
+- Inscription des livreurs.
+- Gestion des missions.
+- Affectation.
+- Géolocalisation.
+- Suivi.
+- Confirmation des livraisons.
+
+**Étape 5 : Paiements et monétisation**
+- Mobile Money.
+- Paiements électroniques.
+- Commissions.
+- Abonnements.
+- Reversements.
+- Remboursements.
+
+**Étape 6 : GO-RESTO ADMIN et lancement**
+- Supervision.
+- Modération.
+- Support.
+- Statistiques.
+- Tests.
+- Sécurité.
+- Déploiement commercial.
+
+La livraison fait bien partie de la vision du lancement. Son développement sera réalisé et testé avant l'ouverture commerciale.
+
+# 19. VISION FINALE
+
+GO-RESTO ambitionne de devenir une plateforme de référence pour la découverte, la commande et la gestion des restaurants en Côte d'Ivoire, puis progressivement dans d'autres pays.
+
+La plateforme doit permettre :
+
+- Aux clients de découvrir facilement où manger.
+- Aux clients de comparer les restaurants et leurs avis.
+- Aux consommateurs de commander sans difficulté.
+- Aux restaurants de gagner en visibilité.
+- Aux restaurateurs de mieux gérer leurs établissements.
+- Aux livreurs de recevoir et effectuer des missions.
+- À l'administration de superviser un écosystème centralisé.
+
+**GO-RESTO : Découvrez. Commandez. Savourez. Partagez.**
+
+---
+
+**FIN DU DOCUMENT FONCTIONNEL GO-RESTO**

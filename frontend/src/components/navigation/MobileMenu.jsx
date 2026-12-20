@@ -1,0 +1,1 @@
+export default function MobileMenu({ open, onClose, links = [], label = 'Navigation mobile' }) { return <nav className={`mobile-menu${open ? ' is-open' : ''}`} aria-label={label} aria-hidden={!open}>{links.map(item => <a key={item.href} href={item.href} onClick={onClose}>{item.label}</a>)}</nav> }
