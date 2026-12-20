@@ -26,7 +26,7 @@ const accessLinks = [
 const placeholder = (title, description) => <RoutePlaceholder title={title} description={description} />
 
 function PublicLayout({ children }) {
-  return <><Navbar links={publicLinks} actions={<><Link to="/connexion">Connexion</Link><Link className="nav-signup" to="/restaurants">Commander</Link></>} /><main className="public-main">{children || <Outlet />}</main><Footer groups={[{ title: 'Découvrir', links: [{ label: 'Restaurants', href: '/restaurants' }, { label: 'Comment ça marche ?', href: '/#comment-ca-marche' }] }, { title: 'Professionnels', links: [{ label: 'Devenir partenaire', href: '/business/inscription' }, ...accessLinks.map(({ label, to }) => ({ label, href: to }))] }]} /></>
+  return <><Navbar links={publicLinks} actions={<><Link to="/panier">Panier</Link><Link to="/connexion">Connexion</Link><Link className="nav-signup" to="/restaurants">Commander</Link></>} /><main className="public-main">{children || <Outlet />}</main><Footer groups={[{ title: 'Découvrir', links: [{ label: 'Restaurants', href: '/restaurants' }, { label: 'Comment ça marche ?', href: '/#comment-ca-marche' }] }, { title: 'Professionnels', links: [{ label: 'Devenir partenaire', href: '/business/inscription' }, ...accessLinks.map(({ label, to }) => ({ label, href: to }))] }]} /></>
 }
 
 function NotFoundPage() {
