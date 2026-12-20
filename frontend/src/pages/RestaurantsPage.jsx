@@ -104,7 +104,7 @@ function RestaurantsPage() {
           {results.length ? (
             <div className="directory-grid">
               {results.map(restaurant => (
-                <RestaurantCard key={restaurant.id} {...restaurant} href={undefined}>
+                <RestaurantCard key={restaurant.id} {...restaurant} href={`/restaurants/${restaurant.id}`}>
                   <div className="directory-card-meta">
                     <Badge>{priceLabels[restaurant.priceRange]}</Badge>
                     <div className="directory-service-list">{restaurant.services.map(item => <span key={item}>{serviceLabels[item]}</span>)}</div>
