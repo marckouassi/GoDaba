@@ -11,6 +11,7 @@ import DeliveryLayout from './layouts/DeliveryLayout'
 import AdminLayout from './layouts/AdminLayout'
 import RoutePlaceholder from './pages/RoutePlaceholder'
 import CartPage from './pages/CartPage'
+import CheckoutPage from './pages/CheckoutPage'
 
 const publicLinks = [
   { label: 'Accueil', href: '/' },
@@ -50,6 +51,7 @@ function App() {
       <Route path="restaurants/:id" element={<RestaurantDetailPage />} />
       <Route path="restaurants/:id/menu" element={<RestaurantMenuPage />} />
       <Route path="panier" element={<CartPage />} />
+      <Route path="commande" element={<CheckoutPage />} />
       <Route path="connexion" element={<AuthPlaceholder mode="connexion" />} />
       <Route path="inscription" element={<AuthPlaceholder mode="inscription" />} />
       <Route path="acces-non-autorise" element={<UnauthorizedPage />} />
