@@ -21,7 +21,7 @@ export default function CheckoutPage() {
   }
 
   return (
-    <main className="checkout-page">
+    <div className="checkout-page">
       <nav className="directory-breadcrumb" aria-label="Fil d’Ariane"><Link to="/">Accueil</Link><span>/</span><Link to="/panier">Mon panier</Link><span>/</span><span aria-current="page">Préparer la commande</span></nav>
       <header className="checkout-heading">
         <span className="eyebrow">DERNIÈRE ÉTAPE DE PRÉPARATION</span>
@@ -86,6 +86,6 @@ export default function CheckoutPage() {
           </aside>
         </form>
       )}
-    </main>
+    </div>
   )
 }
