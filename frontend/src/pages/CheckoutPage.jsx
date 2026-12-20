@@ -17,7 +17,7 @@ export default function CheckoutPage() {
   }
 
   if (!items.length) {
-    return <div className="checkout-page"><EmptyState title="Votre panier est vide" description="Ajoutez des plats avant de préparer votre commande." action={<Button as={Link} to="/restaurants">Découvrir les restaurants</Button>} /></main>
+    return <div className="checkout-page"><EmptyState title="Votre panier est vide" description="Ajoutez des plats avant de préparer votre commande." action={<Button as={Link} to="/restaurants">Découvrir les restaurants</Button>} /></div>
   }
 
   return (
@@ -81,7 +81,7 @@ export default function CheckoutPage() {
             <div className="checkout-summary-line"><span>Livraison</span><strong>À confirmer</strong></div>
             <div className="checkout-summary-total"><span>Sous-total des plats</span><strong>{formatPrice(subtotal)}</strong></div>
             <p className="checkout-fee-note">Les frais de livraison et le total définitif seront calculés par le système une fois le backend connecté.</p>
-            <Button type="submit" block>Simuler la préparation</Button>
+            <Button type="submit">Simuler la préparation</Button>
             <Link to="/panier" className="checkout-back-link">← Modifier mon panier</Link>
           </aside>
         </form>
