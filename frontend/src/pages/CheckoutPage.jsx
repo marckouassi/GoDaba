@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { Badge, Button, EmptyState, Input, Select } from '../components/common'
+import { Badge, Button, EmptyState, Input } from '../components/common'
 import { useCart } from '../context/CartContext'
 
 const formatPrice = value => new Intl.NumberFormat('fr-FR').format(value) + ' FCFA'
