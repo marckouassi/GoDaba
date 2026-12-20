@@ -1,8 +1,8 @@
 import { Link, Outlet, Route, Routes } from 'react-router-dom'
 import Navbar from './components/navigation/Navbar'
 import Footer from './components/navigation/Footer'
-import WelcomeMessage from './components/WelcomeMessage'
-import { Button } from './components/common'
+import HomePage from './pages/HomePage'
+import RestaurantsPage from './pages/RestaurantsPage'
 import ClientLayout from './layouts/ClientLayout'
 import BusinessLayout from './layouts/BusinessLayout'
 import DeliveryLayout from './layouts/DeliveryLayout'
@@ -12,7 +12,8 @@ import RoutePlaceholder from './pages/RoutePlaceholder'
 const publicLinks = [
   { label: 'Accueil', href: '/' },
   { label: 'Restaurants', href: '/restaurants' },
-  { label: 'Espace client', href: '/client' },
+  { label: 'Comment ça marche ?', href: '/#comment-ca-marche' },
+  { label: 'Devenir partenaire', href: '/#partenaires' },
 ]
 const accessLinks = [
   { label: 'Business', to: '/business' },
@@ -22,11 +23,7 @@ const accessLinks = [
 const placeholder = (title, description) => <RoutePlaceholder title={title} description={description} />
 
 function PublicLayout({ children }) {
-  return <><Navbar links={publicLinks} actions={<><Link to="/connexion">Connexion</Link><Link className="nav-signup" to="/inscription">Créer un compte</Link></>} /><main className="public-main">{children || <Outlet />}</main><nav className="space-shortcuts" aria-label="Autres espaces">{accessLinks.map(link => <Link key={link.to} to={link.to}>{link.label}</Link>)}</nav><Footer /></>
-}
-
-function HomePage() {
-  return <><WelcomeMessage /><section className="home-access"><h2>Accéder à un espace</h2><div>{accessLinks.map(link => <Button as={Link} key={link.to} to={link.to} variant="outline">{link.label}</Button>)}</div></section></>
+  return <><Navbar links={publicLinks} actions={<><Link to="/connexion">Connexion</Link><Link className="nav-signup" to="/restaurants">Commander</Link></>} /><main className="public-main">{children || <Outlet />}</main><Footer groups={[{ title: 'Découvrir', links: [{ label: 'Restaurants', href: '/restaurants' }, { label: 'Comment ça marche ?', href: '/#comment-ca-marche' }] }, { title: 'Professionnels', links: [{ label: 'Devenir partenaire', href: '/business/inscription' }, ...accessLinks.map(({ label, to }) => ({ label, href: to }))] }]} /></>
 }
 
 function NotFoundPage() {
@@ -46,7 +43,7 @@ function App() {
   return <Routes>
     <Route element={<PublicLayout />}>
       <Route index element={<HomePage />} />
-      <Route path="restaurants" element={placeholder('Restaurants', 'L’annuaire des restaurants sera présenté ici.')} />
+      <Route path="restaurants" element={<RestaurantsPage />} />
       <Route path="restaurants/:id" element={placeholder('Fiche restaurant', 'Les informations publiques et les avis du restaurant seront affichés ici.')} />
       <Route path="restaurants/:id/menu" element={placeholder('Menu du restaurant', 'Les catégories, produits, prix et disponibilités seront affichés ici.')} />
       <Route path="connexion" element={<AuthPlaceholder mode="connexion" />} />
