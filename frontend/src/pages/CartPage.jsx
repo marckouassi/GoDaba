@@ -25,7 +25,7 @@ export default function CartPage() {
             </article>)}
             <button type="button" className="cart-clear" onClick={clearCart}>Vider le panier</button>
           </section>
-          <aside className="cart-summary"><h2>Récapitulatif</h2><div><span>Articles</span><strong>{itemCount}</strong></div><div><span>Sous-total</span><strong>{formatPrice(subtotal)}</strong></div><div className="cart-total"><span>Total estimatif</span><strong>{formatPrice(subtotal)}</strong></div><Button disabled>Commander bientôt</Button><p>La validation des commandes sera disponible après l’intégration du backend et des paiements.</p><Link to={'/restaurants/' + items[0].restaurantId + '/menu'}>Continuer mes choix</Link></aside>
+          <aside className="cart-summary"><h2>Récapitulatif</h2><div><span>Articles</span><strong>{itemCount}</strong></div><div><span>Sous-total</span><strong>{formatPrice(subtotal)}</strong></div><div className="cart-total"><span>Total estimatif</span><strong>{formatPrice(subtotal)}</strong></div><Button as={Link} to="/commande">Préparer ma commande</Button><p>Étape de démonstration : aucune commande réelle ne sera transmise.</p><Link to={'/restaurants/' + items[0].restaurantId + '/menu'}>Continuer mes choix</Link></aside>
         </div>
       )}
     </main>
