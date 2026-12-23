@@ -38,9 +38,9 @@ function HomePage() {
   return <>
     <section className="home-hero" aria-labelledby="hero-title">
       <div className="hero-copy">
-        <span className="eyebrow"><span aria-hidden="true">✦</span> LES SAVEURS D’ICI, À VOTRE RYTHME</span>
-        <h1 id="hero-title">Vos envies ont<br/>trouvé leur <em>adresse.</em></h1>
-        <p>Découvrez les restaurants autour de vous, explorez leurs menus et choisissez comment savourer : livré, à emporter ou à table.</p>
+        <span className="eyebrow"><span aria-hidden="true">✦</span> VOTRE UNIVERS GOURMAND, EN QUELQUES CLICS</span>
+        <h1 id="hero-title">Découvrez,<br/>Commandez et<br/><em>Savourez !</em></h1>
+        <p>Toutes vos envies gourmandes au même endroit. Découvrez les restaurants, explorez leurs menus et savourez vos plats préférés, à votre façon.</p>
         <SearchRestaurants />
         <div className="hero-note"><span aria-hidden="true">✓</span> Explorez librement, sans créer de compte</div>
       </div>
