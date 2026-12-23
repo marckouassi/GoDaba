@@ -44,7 +44,13 @@ function HomePage() {
         <SearchRestaurants />
         <div className="hero-note"><span aria-hidden="true">✓</span> Explorez librement, sans créer de compte</div>
       </div>
-      <div className="hero-visual"><img src={heroImage} alt="Suggestions de plats pour découvrir la cuisine locale"/><div className="visual-caption"><span className="caption-icon" aria-hidden="true">✳</span><span><strong>Une envie, mille façons</strong><small>Livraison · Retrait · Sur place</small></span></div></div>
+      <div className="hero-visual">
+        <div className="hero-visual-glow" aria-hidden="true" />
+        <img src={heroImage} alt="Plat gourmand mis en avant sur Go Daba"/>
+        <div className="visual-caption"><span className="caption-icon" aria-hidden="true">✳</span><span><strong>Une envie, mille façons</strong><small>Livraison · Retrait · Sur place</small></span></div>
+        <div className="hero-order-card"><span className="hero-order-icon" aria-hidden="true">⌁</span><span><strong>Votre prochain coup de cœur</strong><small>À découvrir près de vous</small></span><span className="hero-order-arrow" aria-hidden="true">↗</span></div>
+        <div className="hero-floating-stamp" aria-hidden="true"><span>Bon</span><strong>appétit !</strong></div>
+      </div>
       <a className="hero-scroll" href="#categories"><span aria-hidden="true">↓</span> DÉCOUVRIR</a>
     </section>
 
@@ -66,7 +72,7 @@ function HomePage() {
 
     <section className="partner-section" id="partenaires"><div className="partner-mark" aria-hidden="true">✳</div><div><span className="eyebrow">VOUS TENEZ UN RESTAURANT ?</span><h2>Faites découvrir<br/>votre savoir-faire.</h2><p>Rejoignez l’espace Business Go Daba pour présenter votre établissement et préparer la gestion de vos menus et commandes.</p><Link className="partner-button" to="/business/inscription">Découvrir l’espace partenaire <span aria-hidden="true">→</span></Link></div><div className="partner-orbit" aria-hidden="true"><span>Go<br/>Daba</span></div></section>
 
-    <section className="use-section" aria-labelledby="use-title"><span className="use-icon" aria-hidden="true">⌂</span><div><span className="eyebrow">OÙ QUE VOUS SOYEZ</span><h2 id="use-title">Vos bonnes adresses vous suivent.</h2><p>Utilisez Go Daba directement sur le web, depuis votre téléphone, votre tablette ou votre ordinateur. Aucune application mobile publiée n’est nécessaire pour découvrir la plateforme.</p></div><Link className="use-link" to="/restaurants">Explorer sur le web <span aria-hidden="true">↗</span></Link></section>
+    <section className="use-section" id="contact" aria-labelledby="use-title"><span className="use-icon" aria-hidden="true">⌂</span><div><span className="eyebrow">OÙ QUE VOUS SOYEZ</span><h2 id="use-title">Vos bonnes adresses vous suivent.</h2><p>Utilisez Go Daba directement sur le web, depuis votre téléphone, votre tablette ou votre ordinateur. Aucune application mobile publiée n’est nécessaire pour découvrir la plateforme.</p></div><Link className="use-link" to="/restaurants">Explorer sur le web <span aria-hidden="true">↗</span></Link></section>
   </>
 }
 
