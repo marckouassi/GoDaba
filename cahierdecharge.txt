@@ -1,0 +1,1269 @@
+GO DABA
+CAHIER DES CHARGES FONCTIONNEL
+Version : 1.0
+Date : 25 décembre 2026
+Projet : Plateforme de découverte de restaurants et de gestion des établissements
+Zone de lancement envisagée : Côte d’Ivoire
+
+======================================================================
+0. STATUT DU DOCUMENT
+======================================================================
+
+Ce document définit le périmètre fonctionnel de Go Daba, en distinguant clairement les fonctionnalités prévues pour la version 1.0 de celles qui seront développées dans les versions ultérieures.
+
+Les éléments commerciaux ou techniques qui ne sont pas encore arrêtés sont explicitement indiqués comme « à définir » ou « à valider ». Ce document constitue une base de référence pour la conception, le développement, les tests et les évolutions du produit.
+
+======================================================================
+1. PRÉSENTATION DU PROJET
+======================================================================
+
+1.1. Définition
+
+Go Daba est une plateforme numérique dédiée à la découverte des restaurants et à la digitalisation de leur fonctionnement quotidien.
+
+Elle combine deux dimensions complémentaires :
+- Une marketplace publique permettant aux consommateurs de découvrir des restaurants, consulter leurs informations et leurs menus.
+- Un espace professionnel permettant aux restaurants partenaires de gérer leur établissement, leurs menus, leurs tables, leurs commandes, leur cuisine, leur caisse, leurs employés et leurs stocks.
+
+Go Daba ne doit pas être considéré comme un simple annuaire ni comme un simple logiciel de caisse. L’objectif est de proposer un écosystème cohérent reliant les consommateurs aux restaurants et fournissant aux restaurateurs des outils numériques utiles à leur activité.
+
+1.2. Objectifs principaux
+
+Pour les consommateurs :
+- Découvrir facilement des restaurants.
+- Consulter des informations fiables et actualisées.
+- Consulter les menus et les prix.
+- Commander à distance avec retrait.
+- Commander à table en scannant un QR code.
+- Suivre l’évolution de leurs commandes.
+- Partager un avis après une expérience réellement terminée.
+
+Pour les restaurants :
+- Améliorer leur visibilité.
+- Gérer eux-mêmes leurs informations publiques.
+- Digitaliser leurs menus.
+- Recevoir et traiter les commandes Go Daba.
+- Organiser les tables et les QR codes.
+- Fluidifier la communication entre salle, caisse et cuisine.
+- Suivre les ventes et les performances.
+- Gérer les employés et les stocks.
+
+Pour Go Daba :
+- Constituer un annuaire de restaurants de qualité.
+- Développer un réseau de restaurants partenaires.
+- Faciliter les commandes entre clients et établissements.
+- Générer des revenus grâce aux commissions sur les commandes traitées par la plateforme.
+- Construire une architecture pouvant accueillir de futurs services, notamment la livraison.
+
+1.3. Publics cibles
+
+- Restaurants indépendants.
+- Restaurants de taille moyenne ou importante.
+- Restaurants traditionnels et modernes.
+- Maquis et établissements de restauration.
+- Fast-foods, cafés, pâtisseries et autres établissements proposant des repas ou boissons.
+- Consommateurs souhaitant découvrir ou commander auprès de restaurants.
+
+Le produit doit pouvoir s’adapter à différents types et différentes tailles d’établissements.
+
+1.4. Zone géographique
+
+Le lancement est envisagé en Côte d’Ivoire, avec une possibilité d’extension progressive vers d’autres marchés après validation du modèle et des opérations.
+
+======================================================================
+2. PRINCIPES FONDAMENTAUX DU PRODUIT
+======================================================================
+
+2.1. Annuaire ouvert
+
+L’annuaire Go Daba a vocation à référencer des restaurants, y compris des établissements qui ne sont pas encore partenaires.
+
+Les restaurants référencés non-partenaires pourront disposer d’une fiche publique limitée, sous réserve de la vérification et des règles de publication de Go Daba.
+
+Les restaurants partenaires bénéficieront de fonctionnalités professionnelles et d’une visibilité renforcée selon les règles de classement de la plateforme.
+
+2.2. Partenariat et commandes
+
+La présence dans l’annuaire ne signifie pas automatiquement que le restaurant accepte les commandes Go Daba.
+
+Les commandes par la plateforme seront réservées aux restaurants partenaires activés et autorisés à utiliser ce service.
+
+2.3. Autonomie des restaurateurs
+
+Les restaurants partenaires devront pouvoir saisir et actualiser eux-mêmes leurs informations, leurs menus, leurs prix, leurs disponibilités, leurs tables et leurs paramètres, dans les limites de leurs permissions.
+
+Go Daba pourra vérifier les informations, contrôler les contenus et suspendre une fonctionnalité en cas de non-respect des règles.
+
+2.4. Compte client
+
+La consultation publique de l’annuaire et des menus pourra être accessible sans compte.
+
+La création d’un compte client sera obligatoire pour valider une commande et accéder à l’historique personnel des commandes.
+
+2.5. Expérience vérifiée
+
+Les avis et notes devront être liés à une expérience vérifiable. Pour la version 1.0, un client pourra publier un avis après qu’une commande Go Daba éligible aura été marquée comme terminée.
+
+Une simple consultation d’un restaurant ou un panier non validé ne donnera pas le droit de publier un avis vérifié.
+
+======================================================================
+3. PÉRIMÈTRE DE LA VERSION 1.0
+======================================================================
+
+La version 1.0 se concentre sur la découverte des restaurants, la gestion des établissements partenaires et deux modes de commande.
+
+3.1. Fonctionnalités incluses
+
+- Site public Go Daba.
+- Annuaire des restaurants.
+- Fiches détaillées des restaurants.
+- Recherche et filtres.
+- Mise en avant des restaurants partenaires.
+- Comptes clients.
+- Espace Business pour les restaurants partenaires.
+- Inscription et gestion des établissements.
+- Gestion des menus, plats, boissons et suppléments.
+- Gestion des salles, espaces et tables.
+- Génération et gestion des QR codes de table.
+- Commandes sur place par QR code.
+- Commandes à distance avec retrait au restaurant.
+- Panier et validation de commande.
+- Gestion des commandes côté restaurant.
+- Gestion de la préparation en cuisine.
+- Gestion de la caisse et des paiements selon les moyens intégrés.
+- Gestion des employés et permissions.
+- Gestion des stocks.
+- Rapports et statistiques.
+- Avis et notes vérifiés.
+- Espace d’administration Go Daba.
+- Calcul, suivi et gestion des commissions.
+- Notifications liées aux événements importants.
+
+3.2. Fonctionnalités exclues de la version 1.0
+
+La livraison n’est pas incluse dans la version 1.0.
+
+En conséquence, la version 1.0 ne comprend pas :
+- La commande avec livraison à domicile ou au bureau.
+- L’inscription opérationnelle de livreurs.
+- L’affectation de livreurs aux commandes.
+- Le suivi GPS des livreurs.
+- Le calcul des frais de livraison.
+- Le suivi d’un trajet de livraison.
+- La confirmation de remise par un livreur.
+- Un espace opérationnel Delivery destiné aux livreurs.
+
+Ces fonctionnalités pourront être étudiées et ajoutées dans une version ultérieure. L’architecture devra autant que possible permettre cette évolution sans imposer leur développement dès la version 1.0.
+
+3.3. Applications et supports
+
+La version 1.0 sera d’abord conçue comme une plateforme web responsive, utilisable sur ordinateur, tablette et téléphone.
+
+Les interfaces devront être adaptées aux usages des clients et aux contraintes opérationnelles des restaurants. Une application mobile native n’est pas considérée comme une exigence de la version 1.0.
+
+======================================================================
+4. ESPACE PUBLIC ET ANNUAIRE DES RESTAURANTS
+======================================================================
+
+4.1. Page d’accueil
+
+La page d’accueil devra présenter :
+- L’identité et la proposition de valeur de Go Daba.
+- Une recherche de restaurants.
+- Les catégories de cuisine ou d’établissement.
+- Une sélection de restaurants.
+- Les restaurants partenaires mis en avant.
+- Des restaurants populaires ou récemment ajoutés.
+- Des appels à l’action destinés aux consommateurs.
+- Une présentation de l’offre destinée aux restaurateurs.
+- Les liens vers les pages d’information, d’aide et de contact.
+
+4.2. Annuaire
+
+L’annuaire devra permettre de parcourir les restaurants référencés.
+
+Pour chaque restaurant, l’affichage pourra inclure :
+- Nom.
+- Logo ou image.
+- Type de cuisine.
+- Adresse ou quartier.
+- Ville ou commune.
+- Horaires et statut ouvert/fermé lorsque ces données sont disponibles.
+- Note moyenne et nombre d’avis lorsqu’ils existent.
+- Statut partenaire.
+- Indication des modes de commande disponibles.
+
+Les restaurants partenaires pourront bénéficier d’une priorité de visibilité. Les critères de classement devront rester cohérents et ne pas induire le consommateur en erreur.
+
+4.3. Recherche et filtres
+
+La recherche pourra porter sur :
+- Nom du restaurant.
+- Ville, commune ou quartier.
+- Type de cuisine.
+- Catégorie d’établissement.
+- Restaurant ouvert actuellement.
+- Fourchette de prix si renseignée.
+- Note moyenne.
+- Disponibilité de la commande sur place par QR code.
+- Disponibilité du retrait.
+
+Les filtres devront être adaptés aux données réellement renseignées et vérifiées.
+
+4.4. Fiche restaurant
+
+Une fiche restaurant pourra contenir :
+- Nom commercial.
+- Logo.
+- Galerie de photos.
+- Description.
+- Adresse.
+- Localisation.
+- Téléphone et moyens de contact autorisés.
+- Horaires d’ouverture.
+- Jours de fermeture.
+- Statut ouvert ou fermé.
+- Catégories et types de cuisine.
+- Menu.
+- Prix.
+- Disponibilité des plats.
+- Note et avis.
+- Statut partenaire.
+- Modes de commande activés.
+
+Les boutons de commande ne seront affichés que lorsque le restaurant est partenaire et que le mode concerné est activé.
+
+4.5. Revendication d’une fiche
+
+Un responsable pourra demander à revendiquer la fiche d’un restaurant déjà référencé.
+
+Le processus devra prévoir :
+- Soumission d’une demande.
+- Identification du demandeur.
+- Justificatifs ou éléments de vérification adaptés.
+- Examen par l’administration.
+- Acceptation ou refus.
+- Historique de la décision.
+
+======================================================================
+5. ESPACE CLIENT
+======================================================================
+
+5.1. Inscription et connexion
+
+Le client pourra :
+- Créer un compte.
+- Se connecter et se déconnecter.
+- Réinitialiser son mot de passe.
+- Modifier ses informations.
+- Gérer son numéro de téléphone.
+- Consulter son historique.
+- Gérer ses préférences de notification.
+- Demander la suppression de son compte selon les règles applicables.
+
+Les méthodes exactes d’authentification (e-mail, téléphone ou combinaison) restent à valider.
+
+5.2. Profil client
+
+Le profil pourra contenir les informations nécessaires à l’utilisation du service. Les données collectées devront être limitées à ce qui est utile.
+
+5.3. Favoris
+
+Le client pourra :
+- Ajouter un restaurant aux favoris.
+- Retirer un restaurant des favoris.
+- Consulter ses restaurants favoris.
+
+5.4. Historique
+
+Le client pourra consulter :
+- Ses commandes passées.
+- Le détail de chaque commande.
+- Le restaurant concerné.
+- Le mode de commande.
+- Les montants.
+- Les statuts.
+- Les informations de paiement disponibles.
+- Les reçus ou justificatifs lorsqu’ils sont générés.
+
+======================================================================
+6. MODES DE COMMANDE DE LA VERSION 1.0
+======================================================================
+
+La version 1.0 propose deux modes de commande distincts.
+
+6.1. Commande sur place par QR code
+
+Chaque table activée d’un restaurant partenaire pourra disposer d’un QR code associé à cette table.
+
+Parcours prévu :
+1. Le client arrive au restaurant et s’installe.
+2. Il scanne le QR code de sa table avec son téléphone.
+3. Une page web mobile s’ouvre.
+4. Go Daba identifie le restaurant et la table.
+5. Le client consulte le menu disponible.
+6. Il sélectionne les plats et les quantités.
+7. Il choisit les options et suppléments disponibles.
+8. Il ajoute, si nécessaire, des instructions particulières.
+9. Il consulte le récapitulatif de sa commande.
+10. Il valide la commande.
+11. La commande est transmise au système du restaurant.
+12. Le personnel concerné reçoit la commande.
+13. La cuisine prépare les éléments commandés.
+14. Le statut évolue jusqu’à la remise du repas et la clôture de la commande.
+
+Fonctionnalités :
+- QR code unique ou identifiant sécurisé par table.
+- Association du QR code au restaurant et à la table.
+- Affichage du menu du restaurant concerné.
+- Ajout et retrait de produits.
+- Modification des quantités.
+- Choix des variantes et suppléments.
+- Instructions particulières.
+- Récapitulatif avant validation.
+- Transmission de la commande.
+- Identification de la table dans l’espace Business.
+- Suivi des statuts de préparation.
+- Possibilité de commander à nouveau.
+- Demande d’addition si le fonctionnement de caisse retenu le permet.
+
+Le QR code ne devra pas exposer de données sensibles. Il devra pouvoir être désactivé ou remplacé par le restaurant ou l’administration selon les permissions.
+
+Le fonctionnement précis du paiement sur place (paiement au comptoir, auprès du serveur, paiement électronique ou autres options) devra être défini lors de la conception du module de caisse et des intégrations de paiement.
+
+6.2. Commande à distance avec retrait
+
+Le client pourra commander auprès d’un restaurant partenaire avant de s’y rendre.
+
+Parcours prévu :
+1. Le client consulte l’annuaire.
+2. Il sélectionne un restaurant partenaire.
+3. Il consulte le menu.
+4. Il ajoute des produits au panier.
+5. Il choisit le mode retrait.
+6. Il indique ses instructions éventuelles.
+7. Il vérifie le récapitulatif.
+8. Il valide la commande.
+9. Le restaurant reçoit la commande.
+10. Le restaurant accepte ou refuse selon les règles applicables.
+11. La cuisine prépare la commande.
+12. Le client reçoit une notification lorsque la commande est prête.
+13. Le client se rend au restaurant et récupère sa commande.
+14. La commande est marquée comme remise ou terminée.
+
+Fonctionnalités :
+- Sélection du restaurant.
+- Consultation du menu.
+- Panier.
+- Quantités, options et suppléments.
+- Instructions particulières.
+- Choix du retrait.
+- Créneau de retrait si cette option est activée.
+- Paiement selon les moyens proposés.
+- Notification de préparation.
+- Confirmation de retrait.
+- Historique.
+
+6.3. Règle de séparation des modes
+
+Une commande doit toujours être associée à un mode clairement identifié :
+- SUR_PLACE_QR : commande effectuée depuis le QR code d’une table.
+- RETRAIT : commande effectuée à distance et récupérée au restaurant.
+
+Les règles de frais, de commission, de préparation et de paiement doivent pouvoir dépendre du mode de commande.
+
+6.4. Fonctionnalités de livraison
+
+La livraison est réservée à une version ultérieure. Les écrans, règles, calculs et statuts de livraison ne doivent pas être présentés comme des fonctionnalités disponibles dans la version 1.0.
+
+======================================================================
+7. PANIER, VALIDATION ET STATUTS DES COMMANDES
+======================================================================
+
+7.1. Panier
+
+Le panier devra permettre :
+- Ajout d’un produit.
+- Suppression d’un produit.
+- Modification des quantités.
+- Sélection des variantes.
+- Ajout de suppléments.
+- Instructions particulières.
+- Affichage du prix unitaire.
+- Calcul du sous-total.
+- Affichage des éventuels frais applicables.
+- Affichage du montant total.
+- Vérification de la disponibilité avant validation.
+
+Pour éviter les incohérences, les prix et disponibilités devront être revérifiés côté serveur au moment de la validation.
+
+7.2. Validation
+
+Avant de confirmer, le client devra pouvoir vérifier :
+- Le restaurant.
+- Le mode de commande.
+- La table, pour une commande QR.
+- Les produits.
+- Les quantités.
+- Les options.
+- Le montant.
+- Le mode de paiement disponible.
+- Les conditions applicables.
+
+7.3. Statuts possibles
+
+Les statuts devront être définis et contrôlés afin d’éviter les transitions incohérentes.
+
+Exemples de statuts :
+- En attente de validation.
+- Acceptée.
+- Refusée.
+- En préparation.
+- Prête.
+- En attente de retrait.
+- Remise au client.
+- Terminée.
+- Annulée.
+- Remboursement en attente.
+- Remboursée.
+
+Les statuts effectivement utilisés devront dépendre du mode de commande. Les statuts liés à un livreur ou à une livraison ne font pas partie de la version 1.0.
+
+7.4. Annulation et incidents
+
+Les règles d’annulation devront tenir compte de l’état de préparation, du paiement et de la responsabilité de chaque partie.
+
+Les motifs d’annulation devront être enregistrés. Les remboursements éventuels devront être traités selon les règles financières et les capacités du prestataire de paiement.
+
+======================================================================
+8. ESPACE BUSINESS — RESTAURANTS PARTENAIRES
+======================================================================
+
+8.1. Inscription et activation
+
+Le restaurant pourra :
+- Créer un compte professionnel.
+- Enregistrer son établissement.
+- Renseigner ses informations.
+- Ajouter son logo et ses photos.
+- Déclarer son adresse et ses horaires.
+- Soumettre son établissement à vérification.
+- Accepter les conditions d’utilisation et de partenariat.
+- Accéder à l’espace Business après activation.
+
+L’administration pourra demander des informations complémentaires avant activation.
+
+8.2. Tableau de bord
+
+Le tableau de bord Business pourra afficher :
+- Commandes du jour.
+- Commandes en attente.
+- Commandes en préparation.
+- Commandes prêtes.
+- Chiffre d’affaires enregistré.
+- Répartition des commandes par mode.
+- Produits les plus commandés.
+- Alertes de stock.
+- Indicateurs de performance.
+- Commissions Go Daba estimées ou dues.
+
+8.3. Gestion de la fiche restaurant
+
+Le responsable autorisé pourra :
+- Modifier la description.
+- Modifier les coordonnées.
+- Modifier l’adresse.
+- Mettre à jour les horaires.
+- Définir les jours de fermeture.
+- Déclarer le restaurant ouvert ou temporairement fermé.
+- Ajouter ou retirer des photos.
+- Gérer les informations publiques.
+- Activer ou désactiver les modes de commande autorisés.
+
+8.4. Gestion des menus
+
+Le restaurant pourra :
+- Créer des catégories.
+- Modifier, ordonner et archiver les catégories.
+- Ajouter des plats, boissons et desserts.
+- Ajouter des photos.
+- Rédiger des descriptions.
+- Définir les prix.
+- Définir les variantes.
+- Ajouter des suppléments.
+- Définir les disponibilités.
+- Signaler une rupture.
+- Activer ou désactiver un produit.
+- Mettre à jour les prix.
+
+Les modifications de prix et de disponibilité devront être prises en compte dans les commandes futures. Une commande déjà validée devra conserver une copie des informations et prix applicables au moment de sa validation.
+
+8.5. Gestion des espaces et des tables
+
+Le restaurant pourra :
+- Créer des salles.
+- Créer des espaces ou terrasses.
+- Ajouter des tables.
+- Numéroter les tables.
+- Modifier les tables.
+- Désactiver une table.
+- Associer un QR code à une table.
+- Consulter les commandes associées à une table.
+
+La réservation de tables n’est pas une exigence de la version 1.0 et pourra être étudiée ultérieurement.
+
+8.6. Gestion des QR codes
+
+Le restaurant pourra :
+- Générer un QR code pour une table.
+- Télécharger le QR code.
+- Imprimer le QR code.
+- Consulter son association à une table.
+- Désactiver un QR code.
+- Régénérer un QR code.
+- Vérifier son fonctionnement.
+
+Un QR code devra identifier le restaurant et la table sans permettre à un utilisateur de modifier ces informations dans l’adresse ou les paramètres transmis.
+
+8.7. Gestion des commandes
+
+Le restaurant pourra :
+- Recevoir les nouvelles commandes.
+- Voir le mode de commande.
+- Identifier la table pour les commandes QR.
+- Consulter les produits, quantités et options.
+- Lire les instructions du client.
+- Accepter ou refuser une commande.
+- Indiquer un motif de refus.
+- Mettre à jour les statuts autorisés.
+- Consulter les commandes en cours.
+- Consulter l’historique.
+- Filtrer les commandes par date, statut et mode.
+
+8.8. Gestion de la cuisine — KDS
+
+Le système KDS (Kitchen Display System) est un écran de suivi des commandes destiné à la cuisine.
+
+Fonctionnalités envisagées :
+- Affichage des nouvelles commandes.
+- Affichage du détail des produits.
+- Affichage des quantités et instructions.
+- Répartition par poste de préparation si nécessaire.
+- Passage en préparation.
+- Marquage des produits ou commandes prêts.
+- Suivi des temps de préparation.
+- Signalement des retards.
+- Notification du personnel de salle lorsque la commande est prête.
+
+8.9. Gestion de la caisse
+
+Le module de caisse pourra permettre :
+- Consultation des commandes à encaisser.
+- Enregistrement des paiements.
+- Paiement en espèces.
+- Paiement électronique lorsque l’intégration est disponible.
+- Paiement partiel si autorisé.
+- Partage d’addition si retenu.
+- Application de remises selon les permissions.
+- Annulation avec justification.
+- Gestion des remboursements autorisés.
+- Clôture de caisse.
+- Historique des transactions.
+- Rapports journaliers.
+- Génération de reçus.
+
+Les paiements Go Daba et les ventes directes du restaurant devront être distingués dans les rapports et dans le calcul des commissions.
+
+8.10. Gestion des employés
+
+Le responsable pourra créer et gérer des comptes employés.
+
+Rôles indicatifs :
+- Propriétaire.
+- Administrateur du restaurant.
+- Gérant.
+- Caissier.
+- Serveur.
+- Cuisinier.
+- Responsable de cuisine.
+
+Les droits devront être configurables et limités au restaurant concerné.
+
+8.11. Gestion des stocks
+
+Fonctionnalités envisagées :
+- Création des ingrédients.
+- Unités de mesure.
+- Quantités disponibles.
+- Entrées et sorties.
+- Ajustements.
+- Pertes.
+- Seuils d’alerte.
+- Fournisseurs.
+- Historique des mouvements.
+- Recettes et compositions.
+- Estimation de consommation selon les ventes, si les recettes sont renseignées.
+
+8.12. Rapports et statistiques
+
+Le restaurant pourra consulter :
+- Chiffre d’affaires par période.
+- Nombre de commandes.
+- Panier moyen.
+- Produits les plus vendus.
+- Répartition par mode de commande.
+- Paiements enregistrés.
+- Commissions Go Daba.
+- Montants nets estimés.
+- Évolution des ventes.
+- Temps de préparation.
+- Mouvements de stock.
+- Avis et notes.
+
+Les rapports devront distinguer les commandes sur place par QR code et les commandes à distance avec retrait.
+
+======================================================================
+9. MODÈLE ÉCONOMIQUE ET COMMISSIONS
+======================================================================
+
+9.1. Principe général
+
+Go Daba adopte un modèle sans abonnement obligatoire pour l’utilisation des fonctionnalités de gestion prévues dans l’offre de base.
+
+L’objectif est de permettre aux restaurants partenaires d’utiliser gratuitement les outils Business, sous réserve du respect des conditions de la plateforme.
+
+Les revenus principaux de Go Daba proviendront des commissions prélevées sur les commandes réalisées par l’intermédiaire de Go Daba.
+
+Aucun abonnement mensuel ou annuel obligatoire ne doit être intégré au modèle de base défini dans ce cahier des charges.
+
+9.2. Deux taux de commission
+
+Deux taux distincts sont prévus :
+
+A. Commandes sur place par QR code
+- Taux de commission réduit.
+- Le client est déjà présent dans le restaurant.
+- Go Daba facilite la consultation du menu, la prise et la transmission de la commande.
+- Le taux exact est à définir.
+
+B. Commandes à distance avec retrait
+- Taux de commission supérieur au taux appliqué aux commandes QR sur place.
+- Go Daba contribue à mettre le restaurant en relation avec un client qui commande à distance.
+- Le taux exact est à définir.
+
+Les taux devront être configurables dans l’administration et associés au mode de commande concerné.
+
+9.3. Ventes directes non commissionnées
+
+Une vente réalisée directement par le restaurant, sans avoir été initiée ou traitée par le système de commande Go Daba, n’est pas soumise à la commission Go Daba.
+
+Exemples :
+- Un client commande verbalement auprès d’un serveur sans utiliser Go Daba.
+- Un client achète directement au comptoir sans passer par une commande Go Daba.
+- Une vente est enregistrée uniquement dans la caisse interne du restaurant et n’est pas une commande Go Daba.
+
+Le simple fait qu’un restaurant utilise les outils de gestion Go Daba ne rend pas toutes ses ventes commissionnables.
+
+9.4. Base de calcul
+
+La base exacte de calcul devra être définie avant le lancement.
+
+Les décisions à prendre comprennent :
+- Commission calculée sur le montant des produits ou sur un autre montant défini.
+- Traitement des remises et promotions.
+- Traitement des suppléments.
+- Traitement des frais éventuels.
+- Traitement des commandes partiellement remboursées.
+- Traitement des commandes annulées.
+- Traitement des paiements en espèces.
+- Traitement des frais des prestataires de paiement.
+
+Les taux et la base de calcul devront être affichés clairement dans les conditions commerciales acceptées par les restaurants.
+
+9.5. Exemple purement illustratif
+
+Si une commande éligible est de 10 000 FCFA :
+- La commission est calculée selon le taux du mode concerné.
+- Le montant revenant au restaurant est déterminé après déduction de la commission et des éventuels frais explicitement prévus.
+
+Cet exemple ne fixe aucun taux contractuel.
+
+9.6. Suivi financier
+
+Le système devra conserver :
+- Identifiant de commande.
+- Restaurant concerné.
+- Mode de commande.
+- Montant de référence.
+- Taux appliqué.
+- Montant de commission.
+- Éventuels frais.
+- Montant net estimé pour le restaurant.
+- État du paiement.
+- État du reversement ou du règlement.
+- Historique des ajustements.
+
+Une commission devra être rattachée à une commande identifiable et ne devra pas être calculée sur une vente directe non éligible.
+
+9.7. Paramétrage administratif
+
+L’administration devra pouvoir :
+- Définir le taux QR sur place.
+- Définir le taux retrait à distance.
+- Définir la base de calcul.
+- Consulter les commissions par restaurant.
+- Consulter les commissions par commande.
+- Consulter les montants dus et réglés.
+- Enregistrer les ajustements autorisés.
+- Exporter les rapports financiers.
+- Consulter l’historique des modifications de taux.
+
+Toute modification de taux devra être historisée et ne devra pas modifier rétroactivement les commissions déjà définitivement calculées, sauf correction justifiée et tracée.
+
+======================================================================
+10. PAIEMENTS
+======================================================================
+
+Les moyens de paiement envisagés pour le marché ivoirien pourront inclure :
+- Orange Money.
+- MTN Mobile Money.
+- Wave.
+- Carte bancaire si disponible.
+- Espèces au restaurant.
+
+La disponibilité de chaque moyen dépendra des prestataires, contrats et intégrations effectivement obtenus.
+
+Fonctionnalités :
+- Enregistrement du moyen de paiement.
+- Confirmation du paiement.
+- Référence de transaction.
+- Historique.
+- Gestion des paiements échoués.
+- Gestion des remboursements.
+- Rapprochement avec la commande.
+- Suivi des commissions.
+- Rapports de paiement.
+
+Les confirmations de paiement électronique devront être vérifiées côté serveur auprès du prestataire. Une simple capture d’écran ou déclaration du client ne devra pas suffire à confirmer une transaction.
+
+Le paiement sur place devra être conçu de façon à permettre un encaissement par les moyens autorisés par le restaurant. Les règles exactes devront être validées avant développement.
+
+======================================================================
+11. AVIS ET NOTATIONS
+======================================================================
+
+11.1. Dépôt d’un avis
+
+Un client pourra noter un restaurant après une commande Go Daba terminée et éligible.
+
+Fonctionnalités :
+- Note de 1 à 5 étoiles.
+- Commentaire écrit.
+- Date de publication.
+- Indication d’expérience vérifiée.
+- Consultation des avis.
+- Possibilité de modifier ou supprimer son avis selon les règles définies.
+
+11.2. Contrôle de l’éligibilité
+
+Le système devra vérifier :
+- Que le client est lié à la commande.
+- Que la commande appartient au restaurant évalué.
+- Que la commande est terminée.
+- Qu’un avis n’a pas déjà été publié pour cette expérience, selon la règle retenue.
+
+11.3. Modération
+
+L’administration pourra :
+- Consulter les avis signalés.
+- Examiner les contenus abusifs.
+- Masquer ou retirer un contenu après examen.
+- Conserver une trace de la décision.
+
+Le restaurant pourra consulter les avis et, si cette fonction est retenue, y répondre publiquement.
+
+======================================================================
+12. ESPACE ADMINISTRATION GO DABA
+======================================================================
+
+12.1. Tableau de bord général
+
+Indicateurs :
+- Nombre de restaurants référencés.
+- Nombre de restaurants partenaires.
+- Nombre de clients inscrits.
+- Nombre de commandes.
+- Commandes par mode.
+- Volume des transactions Go Daba.
+- Commissions générées.
+- Commissions en attente.
+- Commissions réglées.
+- Statistiques d’utilisation.
+
+12.2. Gestion des restaurants
+
+- Ajouter une fiche.
+- Modifier une fiche.
+- Vérifier les informations.
+- Publier ou dépublier.
+- Suspendre une fiche.
+- Traiter les demandes de revendication.
+- Activer ou suspendre un partenariat.
+- Activer ou désactiver les commandes.
+- Consulter l’historique.
+
+12.3. Gestion des clients
+
+- Consulter les comptes.
+- Traiter les signalements.
+- Gérer les demandes d’assistance.
+- Suspendre un compte en cas de violation justifiée des règles.
+- Consulter les informations nécessaires au support.
+
+12.4. Gestion des commandes
+
+- Consulter les commandes.
+- Filtrer par restaurant, période, mode et statut.
+- Consulter les détails.
+- Suivre les incidents.
+- Examiner les annulations.
+- Suivre les remboursements.
+- Consulter les historiques.
+
+12.5. Gestion financière
+
+- Paramétrer les taux de commission.
+- Consulter les commissions.
+- Consulter les transactions.
+- Suivre les montants dus.
+- Suivre les remboursements.
+- Consulter les reversements ou règlements.
+- Exporter les rapports.
+- Consulter les journaux d’opérations financières.
+
+12.6. Gestion des avis
+
+- Consulter les avis.
+- Traiter les signalements.
+- Modérer les contenus.
+- Examiner les contestations.
+
+12.7. Support
+
+- Réception des demandes.
+- Classement des demandes.
+- Affectation à un membre de l’équipe.
+- Réponse.
+- Suivi du traitement.
+- Historique des échanges.
+
+12.8. Journal d’audit
+
+Les actions sensibles devront être historisées :
+- Connexions administratives importantes.
+- Modification des taux.
+- Modification des données financières.
+- Suspension d’un compte.
+- Modification des droits.
+- Traitement d’un remboursement.
+- Changement de statut sensible.
+
+======================================================================
+13. NOTIFICATIONS
+======================================================================
+
+13.1. Notifications clients
+
+- Confirmation de commande.
+- Acceptation ou refus.
+- Début de préparation.
+- Commande prête.
+- Commande terminée.
+- Confirmation de paiement.
+- Invitation à donner un avis.
+
+13.2. Notifications restaurants
+
+- Nouvelle commande.
+- Commande annulée.
+- Paiement confirmé.
+- Commande en attente.
+- Nouvelle demande de support.
+- Nouvel avis ou signalement.
+
+13.3. Canaux possibles
+
+- Notifications dans l’interface.
+- Notifications web ou PWA selon compatibilité.
+- E-mail.
+- SMS ou WhatsApp via des services autorisés, si retenus.
+
+Les notifications commerciales devront respecter les préférences des utilisateurs et les règles applicables.
+
+======================================================================
+14. RÈGLES DE GESTION ESSENTIELLES
+======================================================================
+
+- Un restaurant doit être activé comme partenaire avant de recevoir des commandes Go Daba.
+- Un restaurant non-partenaire peut être visible dans l’annuaire, mais ne peut pas recevoir de commandes Go Daba.
+- Un client doit être authentifié pour valider une commande.
+- Une commande doit toujours être rattachée à un restaurant.
+- Une commande QR doit être rattachée à une table valide.
+- Une commande retrait doit être identifiée comme telle.
+- Les prix et disponibilités doivent être contrôlés au moment de la validation.
+- Les commandes terminées doivent conserver leur détail historique.
+- Les avis vérifiés sont réservés aux expériences éligibles terminées.
+- Les ventes directes du restaurant ne sont pas commissionnées par Go Daba.
+- Les commandes Go Daba sur place par QR utilisent un taux réduit.
+- Les commandes Go Daba à distance avec retrait utilisent un taux supérieur.
+- Les taux exacts restent à définir.
+- Les commissions doivent être calculées et historisées par commande éligible.
+- Les fonctionnalités de livraison ne sont pas disponibles en version 1.0.
+
+======================================================================
+15. EXIGENCES NON FONCTIONNELLES
+======================================================================
+
+15.1. Ergonomie
+
+- Interface claire et professionnelle.
+- Parcours de commande simple.
+- Interface responsive.
+- Lisibilité sur téléphone, tablette et ordinateur.
+- Réduction du nombre d’étapes inutiles.
+- Messages d’erreur compréhensibles.
+
+15.2. Performance
+
+- Temps de chargement maîtrisé.
+- Images optimisées.
+- Pagination ou chargement progressif des listes importantes.
+- Requêtes de base de données optimisées.
+- Traitement fiable des commandes.
+
+15.3. Disponibilité et fiabilité
+
+- Gestion des erreurs.
+- Journalisation technique.
+- Sauvegardes régulières.
+- Procédures de restauration.
+- Surveillance des services critiques.
+
+15.4. Sécurité
+
+- Mots de passe hachés de manière sécurisée.
+- Authentification et gestion des sessions.
+- Contrôle des rôles et permissions côté serveur.
+- Protection contre les injections SQL.
+- Protection contre les attaques XSS et CSRF.
+- Validation des données côté serveur.
+- HTTPS en production.
+- Protection des opérations financières.
+- Vérification des paiements auprès des prestataires.
+- Sécurisation des QR codes.
+- Journalisation des actions sensibles.
+- Limitation des accès aux données personnelles.
+
+15.5. Isolation des restaurants
+
+Un restaurant ne doit jamais pouvoir consulter ou modifier les données privées d’un autre restaurant.
+
+Les commandes, employés, stocks, menus, paiements et rapports devront être strictement associés à leur établissement et contrôlés côté serveur.
+
+15.6. Protection des données
+
+La plateforme devra définir :
+- Les données collectées.
+- Les finalités de collecte.
+- Les durées de conservation.
+- Les droits des utilisateurs.
+- Les modalités de suppression ou de rectification.
+- Les règles d’accès interne.
+- Les mesures de sécurité.
+
+Les obligations applicables en Côte d’Ivoire devront être étudiées et respectées avant le lancement.
+
+======================================================================
+16. ORIENTATION TECHNIQUE
+======================================================================
+
+16.1. État connu du projet
+
+Le frontend du projet est développé avec React et Vite. Le dépôt comporte un dossier frontend.
+
+16.2. Principes d’architecture
+
+- Architecture modulaire.
+- Séparation des interfaces Client, Business et Admin.
+- Composants réutilisables.
+- Gestion centralisée et cohérente des routes.
+- API sécurisée pour les échanges avec le backend.
+- Contrôle des permissions côté serveur.
+- Base de données relationnelle adaptée aux relations entre clients, restaurants, tables, menus, commandes et paiements.
+
+16.3. Choix à confirmer
+
+Les éléments suivants devront être validés dans la conception technique :
+- Technologie backend définitive.
+- Système de gestion de base de données définitif.
+- Hébergement et infrastructure.
+- Prestataires de paiement.
+- Service de cartographie éventuel.
+- Service de notifications.
+- Stratégie de stockage des images.
+- Solution de temps réel pour les commandes et la cuisine.
+
+Le présent cahier des charges ne doit pas figer une technologie backend qui n’a pas encore été définitivement choisie.
+
+16.4. Évolutivité
+
+L’architecture devra permettre d’ajouter ultérieurement :
+- La livraison.
+- Un espace opérationnel pour les livreurs.
+- L’affectation des missions.
+- Le suivi GPS.
+- De nouveaux moyens de paiement.
+- De nouveaux pays et devises.
+- Des fonctionnalités avancées de gestion.
+
+Cette extensibilité ne doit pas conduire à développer prématurément les fonctionnalités exclues de la version 1.0.
+
+======================================================================
+17. STRUCTURE FONCTIONNELLE INDICATIVE DES DONNÉES
+======================================================================
+
+Les entités suivantes sont envisagées. Elles ne constituent pas encore un schéma SQL définitif.
+
+Utilisateurs et accès :
+- users
+- roles
+- permissions
+- user_roles
+- customer_profiles
+
+Restaurants :
+- restaurants
+- restaurant_users
+- restaurant_hours
+- restaurant_photos
+- restaurant_claims
+- restaurant_verifications
+- restaurant_partnerships
+
+Menus :
+- menu_categories
+- products
+- product_options
+- product_images
+- product_availability
+
+Tables et QR :
+- dining_areas
+- restaurant_tables
+- table_qr_codes
+
+Commandes :
+- orders
+- order_items
+- order_status_history
+
+Paiements et commissions :
+- payments
+- payment_transactions
+- refunds
+- commission_rules
+- order_commissions
+- settlement_records
+
+Gestion restaurant :
+- employees
+- employee_roles
+- kitchen_stations
+- stock_items
+- stock_movements
+- recipes
+- suppliers
+
+Avis :
+- reviews
+- review_responses
+- review_reports
+- review_moderation
+
+Administration :
+- notifications
+- support_tickets
+- audit_logs
+
+Les entités de livraison ne seront ajoutées que lorsque le module de livraison sera planifié pour une version ultérieure.
+
+======================================================================
+18. DÉCOUPAGE INDICATIF DU DÉVELOPPEMENT
+======================================================================
+
+Phase 1 — Fondations
+- Structure du projet.
+- Authentification.
+- Gestion des rôles.
+- Sécurité.
+- Modèle de données.
+- Annuaire public.
+
+Phase 2 — Espace restaurant
+- Inscription et vérification.
+- Profil restaurant.
+- Menus et produits.
+- Tables et QR codes.
+- Employés et permissions.
+
+Phase 3 — Commandes
+- Parcours QR sur place.
+- Parcours retrait à distance.
+- Panier et validation.
+- Réception des commandes.
+- Statuts et suivi.
+
+Phase 4 — Opérations restaurant
+- Écran cuisine.
+- Caisse.
+- Paiements.
+- Gestion des stocks.
+- Rapports.
+
+Phase 5 — Espace client et confiance
+- Profil client.
+- Historique.
+- Favoris.
+- Avis vérifiés.
+- Notifications.
+
+Phase 6 — Administration et commissions
+- Administration des restaurants et clients.
+- Supervision des commandes.
+- Paramétrage des deux taux.
+- Calcul et suivi des commissions.
+- Rapports financiers.
+- Support et modération.
+
+Phase 7 — Tests et lancement
+- Tests fonctionnels.
+- Tests de sécurité.
+- Tests de charge adaptés.
+- Tests des QR codes.
+- Tests de paiement.
+- Tests de calcul des commissions.
+- Tests sur différents appareils.
+- Documentation et préparation du lancement.
+
+Les phases pourront se chevaucher selon les dépendances techniques, mais aucune fonctionnalité de livraison ne devra être considérée comme une condition de lancement de la version 1.0.
+
+======================================================================
+19. CRITÈRES D’ACCEPTATION DE LA VERSION 1.0
+======================================================================
+
+La version 1.0 pourra être considérée comme fonctionnellement prête lorsque les points suivants seront validés :
+
+- Un visiteur peut consulter l’annuaire et les fiches publiques.
+- Un restaurant peut demander à devenir partenaire.
+- Un restaurant partenaire peut gérer sa fiche et son menu.
+- Un restaurant peut créer ses espaces et ses tables.
+- Un QR code permet d’ouvrir le menu de la bonne table.
+- Un client peut passer une commande sur place par QR code.
+- Un client peut passer une commande à distance avec retrait.
+- Le restaurant reçoit les commandes et peut les traiter.
+- Les statuts de commande sont cohérents.
+- Le personnel autorisé peut suivre la préparation.
+- Les paiements activés sont vérifiés et rapprochés correctement.
+- Les ventes directes sont distinguées des commandes Go Daba.
+- Les commissions QR et retrait sont calculées avec leurs taux respectifs.
+- Les taux peuvent être modifiés par une personne autorisée et les changements sont historisés.
+- Un avis ne peut être publié comme vérifié que pour une commande terminée éligible.
+- Les données d’un restaurant sont isolées de celles des autres établissements.
+- L’administration peut superviser les restaurants, commandes, avis et commissions.
+- Les parcours sont utilisables sur téléphone, tablette et ordinateur.
+- Aucun parcours de livraison n’est présenté comme disponible en version 1.0.
+
+======================================================================
+20. POINTS À DÉFINIR AVANT LE LANCEMENT
+======================================================================
+
+Les décisions suivantes restent ouvertes et devront être documentées :
+
+1. Taux exact de commission sur les commandes sur place par QR code.
+2. Taux exact de commission sur les commandes à distance avec retrait.
+3. Base de calcul de chaque commission.
+4. Traitement des remises, promotions, annulations et remboursements.
+5. Traitement des frais des prestataires de paiement.
+6. Fréquence et méthode de règlement des sommes dues aux restaurants.
+7. Moyens de paiement disponibles au lancement.
+8. Fonctionnement précis du paiement sur place.
+9. Méthodes d’authentification client et restaurant.
+10. Conditions d’activation d’un restaurant partenaire.
+11. Conditions commerciales et contractuelles.
+12. Backend, base de données et hébergement définitifs.
+13. Canaux de notification retenus.
+14. Politique de conservation et de suppression des données.
+15. Règles détaillées de modération et de traitement des litiges.
+
+Ces éléments ne doivent pas être inventés pendant le développement. Ils devront être validés par le responsable du projet avant leur mise en production.
+
+======================================================================
+21. ÉVOLUTIONS ENVISAGÉES APRÈS LA VERSION 1.0
+======================================================================
+
+Les évolutions possibles comprennent notamment :
+- Commande avec livraison.
+- Espace Delivery et comptes livreurs.
+- Affectation des commandes aux livreurs.
+- Suivi GPS et notifications de livraison.
+- Gestion des frais et zones de livraison.
+- Réservation de tables.
+- Programme de fidélité.
+- Promotions avancées.
+- Gestion de plusieurs établissements par un même propriétaire.
+- Gestion de franchises.
+- Analyses commerciales avancées.
+- Déploiement dans d’autres pays.
+
+Chaque évolution devra faire l’objet d’une définition fonctionnelle et d’une validation avant son développement.
+
+======================================================================
+22. IDENTITÉ ET EXPÉRIENCE UTILISATEUR
+======================================================================
+
+L’identité visuelle de Go Daba devra rester cohérente sur les différents espaces.
+
+Orientations retenues :
+- Univers moderne, professionnel et premium.
+- Dégradés orange et jaune comme couleurs d’accent.
+- Bleu nuit ou noir pour les surfaces et textes structurants.
+- Blanc pour la lisibilité et les espaces.
+- Composants réutilisables.
+- Navigation claire.
+- Interfaces adaptées aux usages réels des restaurants et des clients.
+
+Les espaces fonctionnels de la plateforme sont :
+- Client.
+- Business.
+- Admin.
+
+L’espace Delivery sera introduit ultérieurement avec le module de livraison et ne fera pas partie des espaces opérationnels de la version 1.0.
+
+======================================================================
+23. CONCLUSION
+======================================================================
+
+Go Daba a pour ambition de faciliter la découverte des restaurants et leur transformation numérique.
+
+La version 1.0 doit d’abord réussir trois missions :
+1. Donner aux consommateurs un annuaire fiable et une expérience simple de commande sur place par QR code ou à distance avec retrait.
+2. Donner aux restaurants partenaires des outils gratuits de gestion et de traitement des commandes Go Daba.
+3. Construire un modèle économique transparent reposant sur deux taux de commission : un taux réduit pour les commandes sur place par QR code et un taux supérieur pour les commandes à distance avec retrait.
+
+Les ventes directes réalisées sans passer par Go Daba ne sont pas commissionnées.
+
+La livraison est une évolution future et ne doit pas être incluse dans le périmètre opérationnel de la version 1.0.
+
+Le développement devra privilégier la fiabilité des commandes, la simplicité d’utilisation, la sécurité des données, la transparence financière et la capacité d’évolution.
+
+FIN DU CAHIER DES CHARGES — GO DABA — VERSION 1.0
