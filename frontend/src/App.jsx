@@ -3,17 +3,21 @@ import Navbar from './components/navigation/Navbar'
 import Footer from './components/navigation/Footer'
 import HomePage from './pages/HomePage'
 import RestaurantsPage from './pages/RestaurantsPage'
+import RestaurantDetailPage from './pages/RestaurantDetailPage'
+import RestaurantMenuPage from './pages/RestaurantMenuPage'
 import ClientLayout from './layouts/ClientLayout'
 import BusinessLayout from './layouts/BusinessLayout'
 import DeliveryLayout from './layouts/DeliveryLayout'
 import AdminLayout from './layouts/AdminLayout'
 import RoutePlaceholder from './pages/RoutePlaceholder'
+import CartPage from './pages/CartPage'
+import CheckoutPage from './pages/CheckoutPage'
 
 const publicLinks = [
   { label: 'Accueil', href: '/' },
   { label: 'Restaurants', href: '/restaurants' },
-  { label: 'Comment ça marche ?', href: '/#comment-ca-marche' },
-  { label: 'Devenir partenaire', href: '/#partenaires' },
+  { label: 'À propos', href: '/#comment-ca-marche' },
+  { label: 'Contact', href: '/#contact' },
 ]
 const accessLinks = [
   { label: 'Business', to: '/business' },
@@ -23,7 +27,7 @@ const accessLinks = [
 const placeholder = (title, description) => <RoutePlaceholder title={title} description={description} />
 
 function PublicLayout({ children }) {
-  return <><Navbar links={publicLinks} actions={<><Link to="/connexion">Connexion</Link><Link className="nav-signup" to="/restaurants">Commander</Link></>} /><main className="public-main">{children || <Outlet />}</main><Footer groups={[{ title: 'Découvrir', links: [{ label: 'Restaurants', href: '/restaurants' }, { label: 'Comment ça marche ?', href: '/#comment-ca-marche' }] }, { title: 'Professionnels', links: [{ label: 'Devenir partenaire', href: '/business/inscription' }, ...accessLinks.map(({ label, to }) => ({ label, href: to }))] }]} /></>
+  return <><Navbar links={publicLinks} actions={<><Link to="/panier">Panier</Link><Link to="/connexion">Connexion</Link><Link className="nav-signup" to="/business/inscription">Devenir partenaire</Link></>} /><main className="public-main">{children || <Outlet />}</main><Footer groups={[{ title: 'Découvrir', links: [{ label: 'Restaurants', href: '/restaurants' }, { label: 'Comment ça marche ?', href: '/#comment-ca-marche' }] }, { title: 'Professionnels', links: [{ label: 'Devenir partenaire', href: '/business/inscription' }, ...accessLinks.map(({ label, to }) => ({ label, href: to }))] }]} /></>
 }
 
 function NotFoundPage() {
@@ -44,8 +48,10 @@ function App() {
     <Route element={<PublicLayout />}>
       <Route index element={<HomePage />} />
       <Route path="restaurants" element={<RestaurantsPage />} />
-      <Route path="restaurants/:id" element={placeholder('Fiche restaurant', 'Les informations publiques et les avis du restaurant seront affichés ici.')} />
-      <Route path="restaurants/:id/menu" element={placeholder('Menu du restaurant', 'Les catégories, produits, prix et disponibilités seront affichés ici.')} />
+      <Route path="restaurants/:id" element={<RestaurantDetailPage />} />
+      <Route path="restaurants/:id/menu" element={<RestaurantMenuPage />} />
+      <Route path="panier" element={<CartPage />} />
+      <Route path="commande" element={<CheckoutPage />} />
       <Route path="connexion" element={<AuthPlaceholder mode="connexion" />} />
       <Route path="inscription" element={<AuthPlaceholder mode="inscription" />} />
       <Route path="acces-non-autorise" element={<UnauthorizedPage />} />
